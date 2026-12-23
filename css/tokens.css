@@ -1,0 +1,63 @@
+/* Cores e tempos da página. As cores vêm das artes do Instagram das duas marcas. */
+:root {
+  /* Silveira Center: quente e acolhedor */
+  --sc-creme: #FAF2EC;
+  --sc-areia: #EAD5C1;
+  --sc-areia-2: #F3E4D6;
+  --sc-terracota: #B77F65;   /* só detalhes, nunca texto pequeno */
+  --sc-marrom: #7C472D;      /* botões */
+  --sc-marrom-2: #69391F;    /* botão ao passar o mouse */
+  --sc-tinta: #4A2E20;       /* textos */
+  --sc-tinta-2: #6A4A39;     /* textos de apoio (contraste 7:1 sobre o creme) */
+  --sc-oliva: #5E6A37;
+
+  /* Gelaê: fresco e divertido */
+  --ge-verde: #09391C;
+  --ge-folha: #2D5732;
+  --ge-pistache: #98AC73;    /* só detalhes */
+  --ge-claro: #C9E2AD;
+  --ge-creme: #F6EEE0;
+
+  /* Anoitecer da serra, só no desenho da abertura */
+  --ceu-alto: #6E4A3C;
+  --ceu-2: #7E5243;
+  --ceu-3: #8F5D48;
+  --ceu-meio: #C48A6C;
+  --ceu-baixo: #EFC9A8;
+  --veu-forte: rgba(40, 22, 14, 0.78);  /* véu sobre a foto da fachada, para o texto continuar legível */
+  --veu-leve: rgba(40, 22, 14, 0.15);
+
+  /* Luz atrás do desenho, por sabor. As cores dos desenhos ficam no próprio SVG, em index.html. */
+  --luz-baunilha: #F7E7C2;
+  --luz-chocolate: #B07636;
+  --luz-shake: #C9E2AD;
+
+  --sombra: rgba(74, 46, 32, 0.18);
+  --foco: #2D5732;
+  --foco-claro: #C9E2AD;
+
+  --font-titulo: "Yeseva One", Georgia, serif;
+  --font-texto: "Urbanist", system-ui, sans-serif;
+
+  --t-sm: 1rem;
+  --t-md: 1.0625rem;
+  --t-lg: 1.25rem;
+  --t-xl: clamp(1.5rem, 1.1rem + 1.2vw, 1.9rem);
+  --t-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.2rem);
+  --t-hero: clamp(2.6rem, 1.7rem + 4.4vw, 5rem);
+
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px; --e-8: 72px; --e-9: 112px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --container: 1200px;
+  --raio: 28px;
+  --raio-sm: 16px;
+  --raio-pilula: 999px;
+
+  --curva: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --toque: 120ms;
+  --curto: 260ms;
+  --entrada: 700ms;
+  --longo: 900ms;
+
+  --barra-alt: 72px;
+}

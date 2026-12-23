@@ -1,0 +1,317 @@
+/* Hallmark · shape: dois ambientes numa casa só · genre: editorial · theme: brand (cores das artes do Instagram das duas marcas) · job: visit · idea: "a serra do Silveira Center derrete e vira a calda do Gelaê" · vibe: "serra ao anoitecer, creme rosado, pistache gelado"
+ * paper: #FAF2EC · accent: #7C472D · display: Yeseva One · body: Urbanist · hero: serra desenhada ao anoitecer com a fachada acesa, título à esquerda · nav: os dois logos, menu simples, WhatsApp · footer: os dois logos, perfis e WhatsApp · imagery: desenhos em SVG nos lugares das fotos que virão · signature: a linha da serra que ganha volume, vira calda verde e cobre o fundo
+ * axes: light/soft-serif/warm · posture: light · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, cores e logos vêm das marcas; a identidade da página está na serra e nas curvas */
+/* waive 65: creme, terracota e verdes são as cores das marcas, definidas pelo cliente no pedido */
+@import url("./tokens.css");
+
+@font-face { font-family: "Yeseva One"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/yeseva-one-latin.woff2") format("woff2"); }
+@font-face { font-family: "Urbanist"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/urbanist.woff2") format("woff2"); }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--e-5); }
+body { margin: 0; background: var(--sc-creme); color: var(--sc-tinta); font-family: var(--font-texto); font-size: var(--t-md); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, figure, fieldset { margin: 0; }
+ul { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-titulo); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h2 { font-size: var(--t-2xl); max-width: 16ch; }
+h3 { font-size: var(--t-xl); }
+[hidden] { display: none !important; }
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.secao { padding-block: var(--e-8); }
+
+.pular { position: absolute; left: var(--e-4); top: -200px; z-index: 50; padding: var(--e-3) var(--e-4); border-radius: var(--raio-pilula); background: var(--sc-marrom); color: var(--sc-creme); }
+.pular:focus-visible { top: var(--e-4); outline: 3px solid var(--foco-claro); }
+.aviso-proposta { padding: var(--e-1) var(--gutter); background: var(--sc-areia); color: var(--sc-tinta-2); font-size: var(--t-sm); text-align: center; }
+
+/* ---------- Botões ---------- */
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--e-5); border-radius: var(--raio-pilula); border: 2px solid var(--sc-marrom); background: var(--sc-marrom); color: var(--sc-creme); font-weight: 600; text-decoration: none; text-align: center; cursor: pointer; transition: background-color var(--curto) var(--curva), border-color var(--curto) var(--curva), transform var(--toque) var(--curva); }
+.botao:hover { background: var(--sc-marrom-2); border-color: var(--sc-marrom-2); }
+.botao:active { transform: scale(0.97); }
+.botao:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.botao--pequeno { min-height: 48px; padding: 0 var(--e-4); }
+.botao--claro { background: var(--sc-creme); border-color: var(--sc-creme); color: var(--sc-tinta); }
+.botao--claro:hover { background: var(--sc-areia); border-color: var(--sc-areia); }
+.botao--claro:focus-visible, .botao--gelae:focus-visible { outline-color: var(--foco-claro); }
+.botao--gelae { background: var(--ge-claro); border-color: var(--ge-claro); color: var(--ge-verde); }
+.botao--gelae:hover { background: var(--ge-creme); border-color: var(--ge-creme); }
+.botao--contorno { background: transparent; color: var(--sc-marrom); }
+.botao--contorno:hover { background: var(--sc-areia-2); border-color: var(--sc-marrom); }
+
+/* ---------- Topo (não fixo: evita as falhas de menu fixo no iPhone) ---------- */
+.topo { margin-bottom: -1px; position: relative; z-index: 20; background: var(--ceu-alto); color: var(--sc-creme); }
+.topo__linha { display: flex; align-items: center; gap: var(--e-3); min-height: 76px; }
+.topo__marcas { display: flex; align-items: center; gap: var(--e-2); margin-right: auto; border-radius: var(--raio-pilula); }
+.topo__marcas:focus-visible { outline: 3px solid var(--foco-claro); outline-offset: 3px; }
+.logo { border-radius: 50%; object-fit: cover; background: var(--sc-creme); }
+.logo--sc { width: 56px; height: 56px; }
+.logo--ge { width: 40px; height: 40px; }
+.topo__nav { display: none; gap: var(--e-5); }
+.topo__nav a, .menu__painel a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
+.topo__nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.topo__nav a:focus-visible { outline: 3px solid var(--foco-claro); outline-offset: 2px; border-radius: 4px; }
+.topo__whats { background: var(--sc-creme); border-color: var(--sc-creme); color: var(--sc-tinta); }
+.topo__whats:hover { background: var(--sc-areia); border-color: var(--sc-areia); }
+.topo__whats:focus-visible { outline-color: var(--foco-claro); }
+.menu { position: relative; }
+.menu summary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--e-4); border: 2px solid color-mix(in srgb, var(--sc-creme) 55%, transparent); border-radius: var(--raio-pilula); cursor: pointer; list-style: none; font-weight: 600; transition: background-color var(--curto) var(--curva); }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary:hover { background: color-mix(in srgb, var(--sc-creme) 12%, transparent); }
+.menu summary:focus-visible { outline: 3px solid var(--foco-claro); outline-offset: 2px; }
+.menu__painel { position: absolute; right: 0; top: calc(100% + var(--e-2)); display: grid; min-width: 220px; padding: var(--e-2) var(--e-4); border-radius: var(--raio-sm); background: var(--sc-creme); color: var(--sc-tinta); box-shadow: 0 10px 24px var(--sombra); }
+.menu__painel a { padding-inline: var(--e-2); border-radius: 8px; }
+.menu__painel a + a { border-top: 1px solid var(--sc-areia); }
+.menu__painel a:hover { background: var(--sc-areia-2); }
+.menu__painel a:focus-visible { outline: 3px solid var(--foco); outline-offset: -3px; }
+
+/* ---------- Abertura ---------- */
+.abertura { background: linear-gradient(180deg, var(--ceu-alto) 0%, var(--ceu-2) 42%, var(--ceu-3) 66%, var(--ceu-meio) 84%, var(--ceu-baixo) 100%); color: var(--sc-creme); }
+.abertura__texto { display: grid; gap: var(--e-4); padding-top: var(--e-6); }
+.abertura h1 { font-size: var(--t-hero); max-width: 12ch; }
+.abertura__frase { font-size: var(--t-lg); max-width: 30ch; line-height: 1.45; }
+.abertura__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3) var(--e-5); margin-top: var(--e-2); }
+.link-gelae { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-underline-offset: 6px; text-decoration-color: var(--ge-claro); text-decoration-thickness: 2px; }
+.link-gelae:hover { color: var(--ge-claro); }
+.link-gelae:focus-visible { outline: 3px solid var(--foco-claro); outline-offset: 2px; border-radius: 4px; }
+.foto { position: relative; }
+.foto__img { width: 100%; height: 100%; object-fit: cover; }
+.foto--abertura .foto__img, .foto--eventos .foto__img, .foto--loja .foto__img { position: absolute; inset: 0; }
+.foto--gelae .foto__img { aspect-ratio: 3 / 4; border-radius: 160px 160px var(--raio) var(--raio); }
+.foto--loja { grid-column: 1 / -1; aspect-ratio: 16 / 9; border-radius: var(--raio) 120px var(--raio) var(--raio); overflow: hidden; }
+.bloco .foto__img { height: auto; aspect-ratio: 4 / 3; margin-bottom: var(--e-3); border-radius: var(--raio-sm); }
+.foto--abertura { margin-top: calc(var(--e-5) * -1); overflow: clip; }
+.foto--abertura:has(.foto__img) { margin-top: var(--e-4); }
+/* no celular a cena anda para a esquerda, para a fachada acesa caber inteira */
+.cena { width: calc(100% + 192px); max-width: none; margin-left: -192px; height: clamp(230px, 40svh, 520px); margin-bottom: -2px; }
+.cena__folhas { display: none; }
+
+/* ---------- O que você encontra ---------- */
+.encontra { position: relative; margin-top: -3px; background: var(--sc-creme); }
+.encontra h2 { margin-bottom: var(--e-6); }
+.blocos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-3); }
+.bloco { position: relative; display: flex; flex-direction: column; gap: var(--e-2); padding: var(--e-5); border-radius: var(--raio); overflow: hidden; }
+.bloco p { line-height: 1.45; }
+.bloco__arte { width: 100%; max-height: 150px; margin-bottom: var(--e-3); }
+.bloco__link { display: inline-flex; align-items: center; min-height: 48px; margin-top: auto; font-weight: 600; text-underline-offset: 5px; }
+.bloco__link:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: 4px; }
+.bloco--compras { grid-column: span 2; background: var(--sc-areia); border-radius: 120px var(--raio) var(--raio) var(--raio); }
+.bloco--diversao { grid-column: span 2; background: var(--sc-oliva); color: var(--sc-creme); border-radius: var(--raio) var(--raio) 120px var(--raio); }
+.bloco--eventos { background: var(--sc-areia-2); }
+.bloco--sabores { background: var(--ge-verde); color: var(--ge-creme); border-radius: var(--raio) 80px var(--raio) var(--raio); }
+.bloco--sabores .bloco__arte { max-height: 170px; }
+.bloco--sabores .bloco__link:focus-visible { outline-color: var(--foco-claro); }
+.bloco--eventos .bloco__arte { max-height: 204px; }
+.selo { justify-self: start; align-self: flex-start; display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--e-3); border-radius: var(--raio-pilula); background: var(--ge-claro); color: var(--ge-verde); font-weight: 600; font-size: var(--t-sm); }
+
+/* ---------- Lojas ---------- */
+.lojas { padding-top: 0; }
+.lojas__grade { display: grid; gap: var(--e-5); }
+.lojas__lista li { position: relative; padding: var(--e-4) 0 var(--e-4) var(--e-6); border-top: 1px solid var(--sc-areia); font-family: var(--font-titulo); font-size: var(--t-xl); }
+.lojas__lista li:last-child { border-bottom: 1px solid var(--sc-areia); }
+.lojas__lista li::before { content: ""; position: absolute; left: 2px; top: 50%; width: 14px; height: 14px; border-radius: 0 50% 0 50%; background: var(--sc-oliva); transform: translateY(-50%) rotate(-12deg); }
+.lojas__nota { margin-top: var(--e-5); color: var(--sc-tinta-2); }
+.lojas__nota a { display: inline-flex; align-items: center; min-height: 48px; color: var(--sc-marrom); font-weight: 600; text-underline-offset: 4px; }
+.lojas__nota a:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- Eventos: uma laje oliva com curvas ---------- */
+.eventos { padding-block: var(--e-8); background: var(--sc-oliva); color: var(--sc-creme); border-radius: 50% / 56px; }
+.eventos__grade { display: grid; gap: var(--e-6); align-items: center; }
+.eventos__texto { display: grid; gap: var(--e-4); }
+.eventos h2 { color: var(--sc-creme); }
+.eventos__tipos { display: grid; gap: var(--e-2); margin-bottom: var(--e-3); }
+.eventos__tipos li { display: flex; align-items: center; gap: var(--e-3); font-family: var(--font-titulo); font-size: var(--t-lg); }
+.eventos__tipos li::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 0 50% 0 50%; background: var(--ge-claro); }
+.eventos .botao { justify-self: start; }
+.foto--eventos { border-radius: 160px 160px var(--raio) var(--raio); overflow: hidden; aspect-ratio: 520 / 440; }
+.eventos__arte { width: 100%; height: 100%; }
+
+/* ---------- A passagem: serra, calda e fundo verde ----------
+   --linha, --volume, --clara, --fundo e --funda vão de 0 a 1 e são escritas por js/app.js conforme a rolagem.
+   Sem JavaScript ou com menos movimento, ficam em 1: a cena aparece pronta. */
+.passagem { --linha: 1; --volume: 1; --clara: 1; --fundo: 1; --funda: 1; --cone: 1; --texto: 1; --serra-top: 36svh; --serra-alt: clamp(130px, 17vw, 240px); --serra-larg: max(100% + 4px, 860px); --pingo: 170px; position: relative; background: var(--sc-creme); overflow: clip; }
+.passagem__frase { position: absolute; top: 13svh; left: 0; right: 0; padding-inline: var(--gutter); text-align: center; font-family: var(--font-titulo); font-size: var(--t-2xl); line-height: 1.1; text-wrap: balance; }
+.passagem__palco { position: absolute; inset: 0; }
+.serra { position: absolute; left: 50%; top: var(--serra-top); width: var(--serra-larg); max-width: none; height: var(--serra-alt); translate: -50% 0; }
+.serra--volume { opacity: var(--volume); }
+.serra--fundo { overflow: visible; opacity: var(--fundo); }
+.serra--linha { opacity: calc(1 - var(--volume)); }
+.passagem__cobre { position: absolute; left: 0; top: calc(var(--serra-top) - 4px); width: 100%; height: calc(var(--serra-alt) + 8px); background: var(--sc-creme); transform: translateX(calc(var(--linha) * 101%)); }
+.passagem__mar { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--serra-top) + var(--serra-alt) - 2px); overflow: clip; }
+.onda { position: absolute; inset: 0; will-change: transform; }
+.onda svg { position: absolute; left: 50%; top: calc(100% - 1px); width: var(--serra-larg); max-width: none; height: var(--pingo); translate: -50% 0; }
+.onda--clara { background: var(--ge-pistache); transform: translateY(calc((var(--clara) - 1) * (100% + var(--pingo)))); }
+.onda--funda { inset: -3px -3px 0; background: var(--ge-verde); transform: translateY(calc((var(--funda) - 1) * (100% + var(--pingo)))); }
+
+/* ---------- Gelaê ---------- */
+.gelae { position: relative; padding-block: calc(var(--serra-top) + var(--serra-alt) + var(--e-6)) calc(var(--e-7) + 64px); color: var(--ge-creme); }
+.gelae__grade { display: grid; gap: var(--e-5); align-items: center; scroll-margin-top: var(--e-4); }
+.gelae__texto { display: grid; gap: var(--e-4); opacity: var(--texto); }
+.gelae h2 { color: var(--ge-creme); font-size: var(--t-2xl); max-width: 13ch; }
+.gelae__texto > p:not(.selo) { max-width: 45ch; color: var(--ge-claro); }
+.gelae .botao { justify-self: start; }
+.foto--gelae { justify-self: center; order: -1; width: min(46vw, 190px); rotate: 9deg; opacity: min(calc(var(--cone) * 3), 1); transform: translateY(calc((var(--cone) - 1) * 46%)); }
+.casquinha-grande { width: 100%; height: auto; }
+
+/* ---------- Monte o seu Gelaê ---------- */
+.monte { position: relative; margin-top: -64px; padding-block: var(--e-8) var(--e-9); background: var(--ge-folha); color: var(--ge-creme); border-radius: 50% / 64px; }
+.monte__grade { display: grid; gap: var(--e-4); align-items: center; }
+.monte h2 { color: var(--ge-creme); max-width: 15ch; }
+.escolha { padding: 0; border: 0; min-width: 0; margin-top: var(--e-4); }
+.escolha legend { padding: 0; margin-bottom: var(--e-2); font-weight: 600; color: var(--ge-claro); }
+.opcoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-2); max-width: 460px; }
+.opcoes label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--e-2); border-radius: var(--raio-pilula); font-size: var(--t-sm); border: 2px solid color-mix(in srgb, var(--ge-claro) 45%, transparent); cursor: pointer; font-weight: 600; transition: background-color var(--curto) var(--curva), color var(--curto) var(--curva), border-color var(--curto) var(--curva), transform var(--toque) var(--curva); }
+.opcoes label:hover { border-color: var(--ge-claro); }
+.opcoes label:active { transform: scale(0.97); }
+.opcoes input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.opcoes label:has(input:checked) { background: var(--ge-claro); color: var(--ge-verde); border-color: var(--ge-claro); }
+.opcoes label:has(input:focus-visible) { outline: 3px solid var(--ge-creme); outline-offset: 3px; }
+.monte__nota { margin-top: var(--e-4); color: var(--ge-claro); max-width: 34ch; }
+.monte__nota--shake { display: none; }
+.monte__escolhido { font-family: var(--font-titulo); font-size: var(--t-xl); line-height: 1.2; min-height: 1.2em; }
+.monte__vitrine { position: relative; justify-self: center; height: clamp(270px, 40svh, 380px); aspect-ratio: 300 / 460; }
+.brilho { position: absolute; inset: -4% -30%; border-radius: 50%; opacity: 0; transition: opacity var(--longo) var(--curva); }
+.brilho--baunilha { background: radial-gradient(closest-side, color-mix(in srgb, var(--luz-baunilha) 55%, transparent), transparent); }
+.brilho--chocolate { background: radial-gradient(closest-side, color-mix(in srgb, var(--luz-chocolate) 60%, transparent), transparent); }
+.brilho--misto { background: radial-gradient(closest-side at 42% 46%, color-mix(in srgb, var(--luz-baunilha) 42%, transparent), color-mix(in srgb, var(--luz-baunilha) 14%, transparent) 55%, transparent), radial-gradient(closest-side at 58% 56%, color-mix(in srgb, var(--luz-chocolate) 50%, transparent), color-mix(in srgb, var(--luz-chocolate) 16%, transparent) 55%, transparent); }
+.brilho--shake { background: radial-gradient(closest-side, color-mix(in srgb, var(--luz-shake) 50%, transparent), transparent); }
+.monte__desenho { position: relative; width: 100%; height: 100%; overflow: visible; }
+.vaso, .sabor, .sorvete { transition: opacity var(--curto) var(--curva), transform var(--entrada) var(--curva); }
+.sorvete { transform-box: view-box; }
+.vaso--cestinha, .vaso--milkshake, .sabor--chocolate, .sabor--misto { opacity: 0; }
+.brilho--baunilha { opacity: 1; }
+
+/* Escolhas: pelo atributo que o JavaScript põe, e por :has quando ele não roda */
+.monte[data-tipo="cestinha"] .vaso--casquinha, .monte:has(#tipo-cestinha:checked) .vaso--casquinha { opacity: 0; }
+.monte[data-tipo="cestinha"] .vaso--cestinha, .monte:has(#tipo-cestinha:checked) .vaso--cestinha { opacity: 1; }
+.monte[data-tipo="cestinha"] .sorvete, .monte:has(#tipo-cestinha:checked) .sorvete { transform: translateY(116px); }
+.monte[data-tipo="milkshake"] .vaso--casquinha, .monte:has(#tipo-milkshake:checked) .vaso--casquinha,
+.monte[data-tipo="milkshake"] .sorvete, .monte:has(#tipo-milkshake:checked) .sorvete { opacity: 0; }
+.monte[data-tipo="milkshake"] .vaso--milkshake, .monte:has(#tipo-milkshake:checked) .vaso--milkshake { opacity: 1; }
+.monte[data-tipo="milkshake"] .escolha--sabor, .monte:has(#tipo-milkshake:checked) .escolha--sabor { display: none; }
+.monte[data-tipo="milkshake"] .monte__nota--shake, .monte:has(#tipo-milkshake:checked) .monte__nota--shake { display: block; }
+.monte[data-sabor="chocolate"] .sabor--baunilha, .monte:has(#sabor-chocolate:checked) .sabor--baunilha,
+.monte[data-sabor="misto"] .sabor--baunilha, .monte:has(#sabor-misto:checked) .sabor--baunilha { opacity: 0; }
+.monte[data-sabor="chocolate"] .sabor--chocolate, .monte:has(#sabor-chocolate:checked) .sabor--chocolate { opacity: 1; }
+.monte[data-sabor="misto"] .sabor--misto, .monte:has(#sabor-misto:checked) .sabor--misto { opacity: 1; }
+.monte[data-sabor="chocolate"] .brilho--baunilha, .monte:has(#sabor-chocolate:checked) .brilho--baunilha,
+.monte[data-sabor="misto"] .brilho--baunilha, .monte:has(#sabor-misto:checked) .brilho--baunilha,
+.monte[data-tipo="milkshake"] .brilho--baunilha, .monte:has(#tipo-milkshake:checked) .brilho--baunilha { opacity: 0; }
+.monte[data-sabor="chocolate"]:not([data-tipo="milkshake"]) .brilho--chocolate { opacity: 1; }
+.monte[data-sabor="misto"]:not([data-tipo="milkshake"]) .brilho--misto { opacity: 1; }
+.monte[data-tipo="milkshake"] .brilho--shake { opacity: 1; }
+html:not(.js) .monte:has(#sabor-chocolate:checked):not(:has(#tipo-milkshake:checked)) .brilho--chocolate { opacity: 1; }
+html:not(.js) .monte:has(#sabor-misto:checked):not(:has(#tipo-milkshake:checked)) .brilho--misto { opacity: 1; }
+html:not(.js) .monte:has(#tipo-milkshake:checked) .brilho--shake { opacity: 1; }
+.monte__desenho.troca .vaso, .monte__desenho.troca .sorvete > .sabor { animation: assenta var(--entrada) var(--curva); }
+@keyframes assenta { from { transform: translateY(-10px); } to { transform: none; } }
+
+/* ---------- Alugue sua loja ---------- */
+.locacao { padding-block: var(--e-8); }
+.locacao__grade { display: grid; gap: var(--e-6); align-items: center; }
+.locacao__arte { width: min(100%, 440px); }
+.locacao__texto { display: grid; gap: var(--e-4); }
+.locacao__texto p { max-width: 45ch; color: var(--sc-tinta-2); }
+.locacao .botao { justify-self: start; }
+
+/* ---------- Como chegar ---------- */
+.chegar { padding-top: 0; }
+.chegar__grade { display: grid; gap: var(--e-5); }
+.chegar__dados { display: grid; gap: var(--e-4); }
+.chegar__endereco { font-size: var(--t-lg); }
+.chegar__horario li { padding: var(--e-2) 0; border-top: 1px solid var(--sc-areia); }
+.chegar .botao { justify-self: start; }
+
+/* ---------- Rodapé ---------- */
+.rodape { padding-block: var(--e-8) var(--e-6); background: var(--sc-tinta); color: var(--sc-creme); border-radius: 50% 50% 0 0 / 48px 48px 0 0; }
+.rodape__grade { display: grid; gap: var(--e-5); }
+.rodape__marcas { display: flex; gap: var(--e-3); }
+.rodape .logo { width: 64px; height: 64px; }
+.rodape__links { display: grid; }
+.rodape__links a { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 5px; }
+.rodape__links a:hover { color: var(--ge-claro); }
+.rodape__links a:focus-visible { outline: 3px solid var(--foco-claro); outline-offset: 2px; border-radius: 4px; }
+.rodape__fim { color: var(--sc-areia); }
+
+/* ---------- Barra fixa do celular: sem sombra grande, com a área segura do iPhone ---------- */
+.barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; gap: var(--e-2); padding: var(--e-3) var(--gutter) calc(var(--e-3) + env(safe-area-inset-bottom)); background: var(--sc-creme); border-top: 1px solid var(--sc-areia); }
+.barra .botao { flex: 1; min-height: 48px; }
+/* some enquanto o botão da abertura já está na tela */
+.js .barra { transition: transform var(--curto) var(--curva), visibility 0s; }
+.js .barra.guardada { transform: translateY(100%); visibility: hidden; transition: transform var(--curto) var(--curva), visibility 0s var(--curto); }
+body { padding-bottom: calc(var(--barra-alt) + env(safe-area-inset-bottom)); }
+
+/* ---------- Entrada única de títulos e desenhos ---------- */
+.js [data-surge] { opacity: 0.001; transform: translateY(16px); transition: opacity var(--entrada) var(--curva), transform var(--entrada) var(--curva); }
+.js [data-surge].visivel { opacity: 1; transform: none; }
+
+/* ---------- Tamanhos maiores ---------- */
+@media (min-width: 48rem) {
+  .barra { display: none; }
+  body { padding-bottom: 0; }
+  .secao { padding-block: var(--e-9); }
+  .bloco { padding: var(--e-6); }
+  .blocos { gap: var(--e-4); }
+  .lojas__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .eventos { border-radius: 50% / 96px; padding-block: var(--e-9); }
+  .eventos__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-8); }
+  .passagem { --serra-top: 38svh; --pingo: 220px; }
+  .cena { width: 100%; margin-left: 0; }
+  .gelae__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-8); }
+  .monte__grade { grid-template: "titulo vitrine" auto "opcoes vitrine" 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--e-8); row-gap: var(--e-5); align-items: start; }
+  .monte__vitrine { grid-area: vitrine; height: clamp(420px, 64svh, 600px); align-self: center; }
+  .foto--gelae { order: 0; width: min(100%, 280px); }
+  .gelae { padding-bottom: calc(var(--e-7) + var(--e-9)); }
+  .monte { margin-top: calc(var(--e-9) * -1); padding-top: var(--e-9); border-radius: 50% / var(--e-9); }
+  .locacao__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e-8); }
+  .chegar__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .rodape { border-radius: 50% 50% 0 0 / 80px 80px 0 0; }
+  .rodape__grade { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--e-8); }
+  .rodape__fim { grid-column: 1 / -1; }
+}
+@media (min-width: 60rem) {
+  .blocos { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--e-4); }
+  .bloco--compras { grid-column: 1 / 8; grid-row: span 2; border-radius: 200px var(--raio) var(--raio) var(--raio); }
+  .bloco--compras .bloco__link { margin-top: 0; }
+  .bloco--eventos .bloco__arte { max-height: 176px; }
+  .bloco--compras .bloco__arte { max-height: 360px; margin-block: auto var(--e-5); }
+  .bloco--diversao { grid-column: 8 / 13; }
+  .bloco--eventos { grid-column: 8 / 11; }
+  .bloco--sabores { grid-column: 11 / 13; padding: var(--e-5); }
+  .bloco--sabores .bloco__arte { max-height: 130px; }
+  .topo__nav { display: flex; margin-right: var(--e-3); }
+  .menu { display: none; }
+  /* o desenho fica atrás do texto, inteiro, preso embaixo */
+  .abertura { position: relative; display: grid; min-height: clamp(600px, calc(100svh - 106px), 1000px); }
+  .abertura__texto { position: relative; z-index: 1; align-content: start; padding-top: var(--e-7); }
+  .abertura h1 { max-width: 17ch; }
+  .foto--abertura { position: absolute; inset: auto 0 0; margin: 0; }
+  .cena { height: auto; aspect-ratio: 1440 / 560; }
+  .cena__folhas { display: inline; }
+  .foto--abertura:has(.foto__img) { inset: 0; margin: 0; }
+  .foto--abertura:has(.foto__img)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--veu-forte), var(--veu-leve) 70%); }
+  .abertura__frase { font-size: var(--t-xl); max-width: 60ch; }
+}
+/* notebook de tela baixa: serra mais baixa, para não passar por trás do texto */
+@media (min-width: 60rem) and (max-height: 760px) {
+  .abertura__texto { padding-top: var(--e-6); }
+  .cena__serra { transform: scaleY(0.66); transform-origin: 0 560px; }
+  .cena__predio { transform: scale(0.8); transform-origin: 905px 512px; }
+}
+@media (max-width: 23rem) {
+  .logo--sc { width: 48px; height: 48px; }
+  .logo--ge { width: 36px; height: 36px; }
+  .topo__linha { gap: var(--e-2); }
+  .menu summary, .topo__whats { padding: 0 var(--e-3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-surge] { opacity: 1; transform: none; transition: none; }
+  .vaso, .sabor, .sorvete, .brilho { transition: none; }
+  .js .barra, .js .barra.guardada { transition: none; }
+  .monte__desenho.troca .vaso, .monte__desenho.troca .sorvete > .sabor { animation: none; }
+}
