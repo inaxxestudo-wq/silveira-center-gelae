@@ -4,7 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, cores e logos vêm das marcas; a identidade da página está na serra e nas curvas */
 /* waive 7b: o logo do Gelaê foi feito sobre branco e não muda de cor */
 /* waive 65: creme, terracota e verdes são as cores das marcas, definidas pelo cliente no pedido */
-@import url("./tokens.css?v=20261223-4");
+@import url("./tokens.css?v=20261223-5");
 
 @font-face { font-family: "Yeseva One"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/yeseva-one-latin.woff2") format("woff2"); }
 @font-face { font-family: "Urbanist"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/urbanist.woff2") format("woff2"); }
@@ -325,9 +325,10 @@ html:not(.js) .monte:has(#shake-leite-condensado:checked) { --shake-cor: var(--s
 .rodape .logo-ge img { height: 72px; }
 .rodape__links { display: grid; }
 .rodape__links a { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 5px; }
-.rodape__links a:hover { color: var(--ge-claro); }
-.rodape__links a:focus-visible { outline: 3px solid var(--foco-claro); outline-offset: 2px; border-radius: 4px; }
+.rodape__links a:hover, .rodape__credito a:hover { color: var(--ge-claro); }
+.rodape__links a:focus-visible, .rodape__credito a:focus-visible { outline: 3px solid var(--foco-claro); outline-offset: 2px; border-radius: 4px; }
 .rodape__fim { color: var(--sc-areia); }
+.rodape__credito a { display: inline-flex; align-items: center; min-height: 48px; color: var(--sc-areia); font-size: var(--t-sm); text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 /* ---------- Barra fixa do celular: sem sombra grande, com a área segura do iPhone ---------- */
 .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; gap: var(--e-2); padding: var(--e-3) var(--gutter) calc(var(--e-3) + env(safe-area-inset-bottom)); background: var(--sc-creme); border-top: 1px solid var(--sc-areia); }
@@ -384,7 +385,7 @@ body { padding-bottom: calc(var(--barra-alt) + env(safe-area-inset-bottom)); }
   .chegar__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .rodape { border-radius: 50% 50% 0 0 / 80px 80px 0 0; }
   .rodape__grade { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--e-8); }
-  .rodape__fim { grid-column: 1 / -1; }
+  .rodape__fim, .rodape__credito { grid-column: 1 / -1; }
 }
 @media (min-width: 60rem) {
   .itens { grid-template-columns: repeat(3, minmax(0, 1fr)); }
