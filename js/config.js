@@ -12,10 +12,27 @@ window.SITE = {
   horario: [],             // ex.: ['Segunda a sábado, das 9h às 21h', 'Domingo, das 15h às 21h']
 
   // Lojas confirmadas. Só o nome é obrigatório; o que ficar vazio não aparece.
-  // foto: deitada, 1200 x 800, salva em img/. whatsapp: 55 + DDD + número.
+  // Com foto, a loja entra na vitrine; sem foto, entra na lista "Também estão aqui". Vale a ordem daqui.
+  // foto: deitada, 960 x 640, salva em img/. whatsapp: 55 + DDD + número.
+  // vende: com mais de 6 itens, aparecem os 4 primeiros e um botão abre os outros.
   lojas: [
-    { nome: 'LB Variedades', foto: '', frase: '', instagram: '', whatsapp: '' },
-    { nome: 'Nice Óticas',   foto: '', frase: '', instagram: '', whatsapp: '' }
+    {
+      nome: 'MP Perfumaria', foto: 'loja-mp-perfumaria.webp', andar: '2º andar', box: '17', frase: '',
+      vende: ['O Boticário', 'Natura', 'Eudora', 'perfumes árabes masculinos e femininos', 'body splash e perfume da WePink'],
+      instagram: 'https://www.instagram.com/_mpperfumaria_/', whatsapp: '5585988046943'
+    },
+    {
+      nome: 'LD Elétrica & Iluminação', foto: 'loja-ld-eletrica.webp', andar: '1º andar', box: '07', frase: '',
+      vende: ['lustres', 'pendentes', 'lâmpadas', 'extensões', 'abajur', 'fitas de LED', 'refletores', 'luminárias de emergência', 'arandelas', 'iluminação para jardim', 'painéis de LED de embutir e sobrepor'],
+      instagram: 'https://www.instagram.com/ldeletricailuminacao26/', whatsapp: '5585999323329' // a placa tem outro: 5585996456382
+    },
+    {
+      nome: 'Leninha', foto: 'loja-leninha.webp', andar: '1º andar', box: '08', frase: '',
+      vende: ['cama, mesa e banho'],
+      instagram: 'https://www.instagram.com/leninharedesaratuba/', whatsapp: ''
+    },
+    { nome: 'LB Variedades', foto: '', andar: '', box: '', frase: '', vende: [], instagram: '', whatsapp: '' },
+    { nome: 'Nice Óticas', foto: '', andar: '', box: '', frase: '', vende: [], instagram: '', whatsapp: '' }
   ],
 
   gelae: {

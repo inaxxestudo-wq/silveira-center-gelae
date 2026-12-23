@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="img/icone-180.png">
   <link rel="preload" href="fonts/yeseva-one-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/urbanist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261223-5">
+  <link rel="stylesheet" href="css/styles.css?v=20261223-6">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -141,13 +141,44 @@
     <section class="secao lojas" id="lojas" aria-labelledby="titulo-lojas">
       <div class="container lojas__grade">
         <h2 id="titulo-lojas" data-surge>Quem já está aqui</h2>
-        <div>
-          <ul class="lojas__lista" id="lista-lojas">
+        <ul class="lojas__vitrine" id="lista-lojas">
+          <li class="loja loja--foto">
+            <img class="loja__foto" loading="lazy" decoding="async" width="960" height="640" alt="Entrada da loja MP Perfumaria" src="img/loja-mp-perfumaria.webp">
+            <div class="loja__texto">
+              <h3>MP Perfumaria</h3>
+              <p class="loja__local">2º andar, Box 17</p>
+              <p>O Boticário, Natura, Eudora, perfumes árabes masculinos e femininos, body splash e perfume da WePink</p>
+              <p class="loja__links"><a class="botao botao--pequeno botao--contorno" href="https://www.instagram.com/_mpperfumaria_/" target="_blank" rel="noopener" aria-label="Instagram da loja MP Perfumaria">Instagram</a><a class="botao botao--pequeno botao--contorno" href="https://wa.me/5585988046943" target="_blank" rel="noopener" aria-label="WhatsApp da loja MP Perfumaria">WhatsApp</a></p>
+            </div>
+          </li>
+          <li class="loja loja--foto">
+            <img class="loja__foto" loading="lazy" decoding="async" width="960" height="640" alt="Entrada da loja LD Elétrica &amp; Iluminação" src="img/loja-ld-eletrica.webp">
+            <div class="loja__texto">
+              <h3>LD Elétrica &amp; Iluminação</h3>
+              <p class="loja__local">1º andar, Box 07</p>
+              <p>Lustres, pendentes, lâmpadas, extensões</p>
+              <details class="loja__mais"><summary>Ver mais 7 itens</summary><p>Abajur, fitas de LED, refletores, luminárias de emergência, arandelas, iluminação para jardim, painéis de LED de embutir e sobrepor</p></details>
+              <p class="loja__links"><a class="botao botao--pequeno botao--contorno" href="https://www.instagram.com/ldeletricailuminacao26/" target="_blank" rel="noopener" aria-label="Instagram da loja LD Elétrica &amp; Iluminação">Instagram</a><a class="botao botao--pequeno botao--contorno" href="https://wa.me/5585999323329" target="_blank" rel="noopener" aria-label="WhatsApp da loja LD Elétrica &amp; Iluminação">WhatsApp</a></p>
+            </div>
+          </li>
+          <li class="loja loja--foto">
+            <img class="loja__foto" loading="lazy" decoding="async" width="960" height="640" alt="Entrada da loja Leninha" src="img/loja-leninha.webp">
+            <div class="loja__texto">
+              <h3>Leninha</h3>
+              <p class="loja__local">1º andar, Box 08</p>
+              <p>Cama, mesa e banho</p>
+              <p class="loja__links"><a class="botao botao--pequeno botao--contorno" href="https://www.instagram.com/leninharedesaratuba/" target="_blank" rel="noopener" aria-label="Instagram da loja Leninha">Instagram</a></p>
+            </div>
+          </li>
+        </ul>
+        <div class="lojas__outras">
+          <p class="lojas__tambem" id="titulo-outras">Também estão aqui</p>
+          <ul class="lojas__lista" id="lista-outras">
             <li class="loja"><div class="loja__texto"><h3>LB Variedades</h3></div></li>
             <li class="loja"><div class="loja__texto"><h3>Nice Óticas</h3></div></li>
           </ul>
-          <p class="lojas__nota">Quer abrir a sua? <a href="#locacao">Veja como alugar uma loja</a>.</p>
         </div>
+        <p class="lojas__nota">Quer abrir a sua? <a href="#locacao">Veja como alugar uma loja</a>.</p>
       </div>
     </section>
 
@@ -521,7 +552,7 @@
     <a class="botao botao--contorno" href="#chegar" data-se="endereco">Como chegar</a>
   </nav>
 
-  <script src="js/config.js?v=20261223-5"></script>
-  <script src="js/app.js?v=20261223-5" defer></script>
+  <script src="js/config.js?v=20261223-6"></script>
+  <script src="js/app.js?v=20261223-6" defer></script>
 </body>
 </html>

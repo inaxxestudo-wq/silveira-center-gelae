@@ -4,10 +4,10 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, cores e logos vêm das marcas; a identidade da página está na serra e nas curvas */
 /* waive 7b: o logo do Gelaê foi feito sobre branco e não muda de cor */
 /* waive 65: creme, terracota e verdes são as cores das marcas, definidas pelo cliente no pedido */
-@import url("./tokens.css?v=20261223-5");
+@import url("./tokens.css?v=20261223-6");
 
 @font-face { font-family: "Yeseva One"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/yeseva-one-latin.woff2") format("woff2"); }
-@font-face { font-family: "Urbanist"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/urbanist.woff2") format("woff2"); }
+@font-face { font-family: "Urbanist"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/urbanist.woff2") format("woff2"); unicode-range: U+0-A9, U+AB-B9, U+BB-10FFFF; /* º e ª saem na letra do sistema: a Urbanist os desenha como "o" e "a" comuns */ }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -110,18 +110,26 @@ h3 { font-size: var(--t-xl); }
 
 /* ---------- Lojas ---------- */
 .lojas { padding-top: 0; }
-.lojas__grade { display: grid; gap: var(--e-5); }
-.loja { display: grid; gap: var(--e-3); padding: var(--e-4) 0; border-top: 1px solid var(--sc-areia); }
-.loja:last-child { border-bottom: 1px solid var(--sc-areia); }
-.loja__texto { position: relative; display: grid; gap: var(--e-1); padding-left: var(--e-6); }
-.loja__texto::before { content: ""; position: absolute; left: 2px; top: 0.6rem; width: 14px; height: 14px; border-radius: 0 50% 0 50%; background: var(--sc-oliva); transform: rotate(-12deg); }
-.loja__texto > p { color: var(--sc-tinta-2); max-width: 45ch; }
-.loja__foto { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 72px var(--raio) var(--raio) var(--raio); background: var(--sc-areia); }
-.loja--foto { padding-block: var(--e-5); }
-.loja__links { display: flex; flex-wrap: wrap; gap: 0 var(--e-5); }
-.loja__links a { display: inline-flex; align-items: center; min-height: 48px; color: var(--sc-marrom); font-weight: 600; text-underline-offset: 4px; }
-.loja__links a:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: 4px; }
-.lojas__nota { margin-top: var(--e-5); color: var(--sc-tinta-2); }
+.lojas__grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-6); }
+.lojas__vitrine { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-7); }
+.loja p { color: var(--sc-tinta-2); max-width: 45ch; }
+.loja .loja__local { color: var(--sc-marrom); font-weight: 600; }
+.loja__texto { display: grid; gap: var(--e-2); min-width: 0; }
+/* a curva grande fica embaixo, no piso: em cima ela cortaria os letreiros */
+.loja__foto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--raio-sm) var(--raio-sm) 72px var(--raio-sm); background: var(--sc-areia); }
+.loja--foto { display: grid; gap: var(--e-4); align-content: start; }
+.loja__mais summary { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 48px; color: var(--sc-marrom); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; }
+.loja__mais summary::-webkit-details-marker { display: none; }
+.loja__mais summary::after { content: ""; width: 8px; height: 8px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.loja__mais[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.loja__mais summary:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: 4px; }
+.loja__links { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-2); }
+.lojas__tambem { margin-bottom: var(--e-3); color: var(--sc-tinta-2); }
+.lojas__lista .loja { padding: var(--e-4) 0; border-top: 1px solid var(--sc-areia); }
+.lojas__lista .loja:last-child { border-bottom: 1px solid var(--sc-areia); }
+.lojas__lista .loja__texto { position: relative; padding-left: var(--e-6); }
+.lojas__lista .loja__texto::before { content: ""; position: absolute; left: 2px; top: 0.6rem; width: 14px; height: 14px; border-radius: 0 50% 0 50%; background: var(--sc-oliva); transform: rotate(-12deg); }
+.lojas__nota { color: var(--sc-tinta-2); }
 .lojas__nota a { display: inline-flex; align-items: center; min-height: 48px; color: var(--sc-marrom); font-weight: 600; text-underline-offset: 4px; }
 .lojas__nota a:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: 4px; }
 
@@ -349,7 +357,9 @@ body { padding-bottom: calc(var(--barra-alt) + env(safe-area-inset-bottom)); }
   .secao { padding-block: var(--e-9); }
   .bloco { padding: var(--e-6); }
   .blocos { gap: var(--e-4); }
-  .lojas__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .lojas__grade { gap: var(--e-7); }
+  .lojas__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--e-6); }
+  .lojas__lista .loja { border-bottom: 1px solid var(--sc-areia); margin-top: -1px; }
   .eventos { border-radius: 50% / 96px; padding-block: var(--e-9); }
   .eventos__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-8); }
   .passagem { --serra-top: 38svh; --pingo: 220px; }
@@ -359,7 +369,7 @@ body { padding-bottom: calc(var(--barra-alt) + env(safe-area-inset-bottom)); }
   .logo-sc { height: 58px; }
   .logo-ge img { height: 52px; }
   .projeto { margin-top: -120px; padding-bottom: calc(var(--e-8) + var(--e-9)); }
-  .loja--foto { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--e-5); }
+  .loja--foto { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; align-content: normal; gap: var(--e-6); }
   .opcoes--duplas { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .cardapio { --curva-fim: 96px; margin-top: calc(var(--e-9) * -1); padding-top: calc(var(--e-9) + var(--e-8)); }
   .itens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-8) var(--e-7); margin-top: var(--e-7); }
@@ -388,6 +398,8 @@ body { padding-bottom: calc(var(--barra-alt) + env(safe-area-inset-bottom)); }
   .rodape__fim, .rodape__credito { grid-column: 1 / -1; }
 }
 @media (min-width: 60rem) {
+  .lojas__vitrine { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-7) var(--e-6); }
+  .loja--foto { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: var(--e-4); }
   .itens { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .item h3 { font-size: 1.45rem; }
   .shakes__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }

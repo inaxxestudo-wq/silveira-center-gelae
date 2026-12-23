@@ -41,29 +41,51 @@
   };
 
   if (Array.isArray(S.lojas)) {
-    const lista = document.getElementById('lista-lojas');
-    lista.replaceChildren(...S.lojas.map((dado) => {
-      const loja = typeof dado === 'string' ? { nome: dado } : dado;
+    const frase = (lista) => { const t = lista.join(', '); return t.charAt(0).toUpperCase() + t.slice(1); };
+    const montarLoja = (loja) => {
       const li = criar('li', '', loja.foto ? 'loja loja--foto' : 'loja');
       if (loja.foto) {
         const img = criar('img', '', 'loja__foto');
         img.loading = 'lazy';
         img.decoding = 'async';
-        img.alt = `Loja ${loja.nome}`;
+        img.width = 960;
+        img.height = 640;
+        img.alt = `Entrada da loja ${loja.nome}`;
         img.src = `img/${loja.foto}`;
         li.append(img);
       }
       const texto = criar('div', '', 'loja__texto');
       texto.append(criar('h3', loja.nome));
+      const local = [loja.andar, loja.box && `Box ${loja.box}`].filter(Boolean).join(', ');
+      if (local) texto.append(criar('p', local, 'loja__local'));
       if (loja.frase) texto.append(criar('p', loja.frase));
+      const vende = loja.vende || [];
+      const corte = vende.length > 6 ? 4 : vende.length;
+      if (vende.length) texto.append(criar('p', frase(vende.slice(0, corte))));
+      if (vende.length > corte) {
+        const mais = criar('details', '', 'loja__mais');
+        mais.append(criar('summary', `Ver mais ${vende.length - corte} itens`), criar('p', frase(vende.slice(corte))));
+        texto.append(mais);
+      }
       const contatos = criar('p', '', 'loja__links');
       if (loja.instagram) contatos.append(link(loja.instagram, 'Instagram'));
       if (loja.whatsapp) contatos.append(link(`https://wa.me/${loja.whatsapp}`, 'WhatsApp'));
-      [...contatos.children].forEach((el) => el.setAttribute('aria-label', `${el.textContent} da loja ${loja.nome}`));
+      [...contatos.children].forEach((el) => {
+        el.className = 'botao botao--pequeno botao--contorno';
+        el.setAttribute('aria-label', `${el.textContent} da loja ${loja.nome}`);
+      });
       if (contatos.children.length) texto.append(contatos);
       li.append(texto);
       return li;
-    }));
+    };
+    const lojas = S.lojas.map((dado) => (typeof dado === 'string' ? { nome: dado } : dado));
+    const lista = document.getElementById('lista-lojas');
+    const outras = document.getElementById('lista-outras');
+    lista.replaceChildren(...lojas.filter((l) => l.foto).map(montarLoja));
+    outras.replaceChildren(...lojas.filter((l) => !l.foto).map(montarLoja));
+    lista.hidden = !lista.children.length;
+    outras.parentElement.hidden = !outras.children.length;
+    document.getElementById('titulo-outras').hidden = lista.hidden; // sem vitrine, "também" não faz sentido
     lista.closest('section').hidden = !S.lojas.length;
     $$('a[href="#lojas"]').forEach((el) => { el.hidden = !S.lojas.length; });
   }
