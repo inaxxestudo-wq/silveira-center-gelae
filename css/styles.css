@@ -1,9 +1,10 @@
 /* Hallmark · shape: dois ambientes numa casa só · genre: editorial · theme: brand (cores das artes do Instagram das duas marcas) · job: visit · idea: "a serra do Silveira Center derrete e vira a calda do Gelaê" · vibe: "serra ao anoitecer, creme rosado, pistache gelado"
- * paper: #FAF2EC · accent: #7C472D · display: Yeseva One · body: Urbanist · hero: serra desenhada ao anoitecer com a fachada acesa, título à esquerda · nav: os dois logos, menu simples, WhatsApp · footer: os dois logos, perfis e WhatsApp · imagery: desenhos em SVG nos lugares das fotos que virão · signature: a linha da serra que ganha volume, vira calda verde e cobre o fundo
+ * paper: #FAF2EC · accent: #7C472D · display: Yeseva One · body: Urbanist · hero: foto real da fachada em pé, à direita, com a serra desenhada atrás · nav: os dois logos, menu simples, WhatsApp · footer: os dois logos, perfis e WhatsApp · imagery: foto da fachada, projeto 3D recortado e desenhos em SVG nos lugares das fotos que virão · signature: a linha da serra que ganha volume, vira calda verde e cobre o fundo
  * axes: light/soft-serif/warm · posture: light · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, cores e logos vêm das marcas; a identidade da página está na serra e nas curvas */
+/* waive 7b: o logo do Gelaê foi feito sobre branco e não muda de cor */
 /* waive 65: creme, terracota e verdes são as cores das marcas, definidas pelo cliente no pedido */
-@import url("./tokens.css");
+@import url("./tokens.css?v=20261223-4");
 
 @font-face { font-family: "Yeseva One"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/yeseva-one-latin.woff2") format("woff2"); }
 @font-face { font-family: "Urbanist"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/urbanist.woff2") format("woff2"); }
@@ -45,16 +46,18 @@ h3 { font-size: var(--t-xl); }
 /* ---------- Topo (não fixo: evita as falhas de menu fixo no iPhone) ---------- */
 .topo { margin-bottom: -1px; position: relative; z-index: 20; background: var(--ceu-alto); color: var(--sc-creme); }
 .topo__linha { display: flex; align-items: center; gap: var(--e-3); min-height: 76px; }
-.topo__marcas { display: flex; align-items: center; gap: var(--e-2); margin-right: auto; border-radius: var(--raio-pilula); }
+.topo__marcas { flex: none; display: flex; align-items: center; gap: var(--e-2); margin-right: auto; border-radius: 12px; }
 .topo__marcas:focus-visible { outline: 3px solid var(--foco-claro); outline-offset: 3px; }
-.logo { border-radius: 50%; object-fit: cover; background: var(--sc-creme); }
-.logo--sc { width: 56px; height: 56px; }
-.logo--ge { width: 40px; height: 40px; }
-.topo__nav { display: none; gap: var(--e-5); }
+.logo-sc { width: auto; height: 48px; }
+.logo-ge { flex: none; display: block; padding: 4px; border-radius: 12px; background: var(--logo-fundo); }
+.logo-ge img { width: auto; height: 46px; }
+.topo__nav { display: none; gap: clamp(12px, 1.9vw, 24px); white-space: nowrap; }
 .topo__nav a, .menu__painel a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
 .topo__nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .topo__nav a:focus-visible { outline: 3px solid var(--foco-claro); outline-offset: 2px; border-radius: 4px; }
 .topo__whats { background: var(--sc-creme); border-color: var(--sc-creme); color: var(--sc-tinta); }
+/* no celular o topo fica com os dois logos e o menu: o WhatsApp está no botão logo abaixo e na barra */
+@media (max-width: 29.99rem) { .topo__whats { display: none; } }
 .topo__whats:hover { background: var(--sc-areia); border-color: var(--sc-areia); }
 .topo__whats:focus-visible { outline-color: var(--foco-claro); }
 .menu { position: relative; }
@@ -69,25 +72,23 @@ h3 { font-size: var(--t-xl); }
 .menu__painel a:focus-visible { outline: 3px solid var(--foco); outline-offset: -3px; }
 
 /* ---------- Abertura ---------- */
-.abertura { background: linear-gradient(180deg, var(--ceu-alto) 0%, var(--ceu-2) 42%, var(--ceu-3) 66%, var(--ceu-meio) 84%, var(--ceu-baixo) 100%); color: var(--sc-creme); }
-.abertura__texto { display: grid; gap: var(--e-4); padding-top: var(--e-6); }
+.abertura { position: relative; background: linear-gradient(180deg, var(--ceu-alto), var(--ceu-2) 45%, var(--ceu-3)); color: var(--sc-creme); }
+.abertura__grade { position: relative; z-index: 1; display: grid; gap: var(--e-5); padding-block: var(--e-5) var(--e-8); }
+.abertura__texto { display: grid; gap: var(--e-3); }
 .abertura h1 { font-size: var(--t-hero); max-width: 12ch; }
 .abertura__frase { font-size: var(--t-lg); max-width: 30ch; line-height: 1.45; }
-.abertura__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3) var(--e-5); margin-top: var(--e-2); }
-.link-gelae { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-underline-offset: 6px; text-decoration-color: var(--ge-claro); text-decoration-thickness: 2px; }
+.abertura__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3) var(--e-4); margin-top: var(--e-2); }
+.link-gelae { white-space: nowrap; display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-underline-offset: 6px; text-decoration-color: var(--ge-claro); text-decoration-thickness: 2px; }
 .link-gelae:hover { color: var(--ge-claro); }
 .link-gelae:focus-visible { outline: 3px solid var(--foco-claro); outline-offset: 2px; border-radius: 4px; }
 .foto { position: relative; }
 .foto__img { width: 100%; height: 100%; object-fit: cover; }
-.foto--abertura .foto__img, .foto--eventos .foto__img, .foto--loja .foto__img { position: absolute; inset: 0; }
+.foto--eventos .foto__img { position: absolute; inset: 0; }
 .foto--gelae .foto__img { aspect-ratio: 3 / 4; border-radius: 160px 160px var(--raio) var(--raio); }
-.foto--loja { grid-column: 1 / -1; aspect-ratio: 16 / 9; border-radius: var(--raio) 120px var(--raio) var(--raio); overflow: hidden; }
 .bloco .foto__img { height: auto; aspect-ratio: 4 / 3; margin-bottom: var(--e-3); border-radius: var(--raio-sm); }
-.foto--abertura { margin-top: calc(var(--e-5) * -1); overflow: clip; }
-.foto--abertura:has(.foto__img) { margin-top: var(--e-4); }
-/* no celular a cena anda para a esquerda, para a fachada acesa caber inteira */
-.cena { width: calc(100% + 192px); max-width: none; margin-left: -192px; height: clamp(230px, 40svh, 520px); margin-bottom: -2px; }
-.cena__folhas { display: none; }
+/* a foto é em pé e aparece inteira: o canto grande passa por fora do telhado */
+.foto--abertura { justify-self: center; width: min(100%, 440px); aspect-ratio: 3 / 4; border-radius: 72px var(--raio) var(--raio) var(--raio); overflow: hidden; background: var(--ceu-foto); }
+.cena { position: absolute; left: 0; bottom: -2px; width: 100%; max-width: none; height: clamp(180px, 25vw, 340px); overflow: visible; }
 
 /* ---------- O que você encontra ---------- */
 .encontra { position: relative; margin-top: -3px; background: var(--sc-creme); }
@@ -110,9 +111,16 @@ h3 { font-size: var(--t-xl); }
 /* ---------- Lojas ---------- */
 .lojas { padding-top: 0; }
 .lojas__grade { display: grid; gap: var(--e-5); }
-.lojas__lista li { position: relative; padding: var(--e-4) 0 var(--e-4) var(--e-6); border-top: 1px solid var(--sc-areia); font-family: var(--font-titulo); font-size: var(--t-xl); }
-.lojas__lista li:last-child { border-bottom: 1px solid var(--sc-areia); }
-.lojas__lista li::before { content: ""; position: absolute; left: 2px; top: 50%; width: 14px; height: 14px; border-radius: 0 50% 0 50%; background: var(--sc-oliva); transform: translateY(-50%) rotate(-12deg); }
+.loja { display: grid; gap: var(--e-3); padding: var(--e-4) 0; border-top: 1px solid var(--sc-areia); }
+.loja:last-child { border-bottom: 1px solid var(--sc-areia); }
+.loja__texto { position: relative; display: grid; gap: var(--e-1); padding-left: var(--e-6); }
+.loja__texto::before { content: ""; position: absolute; left: 2px; top: 0.6rem; width: 14px; height: 14px; border-radius: 0 50% 0 50%; background: var(--sc-oliva); transform: rotate(-12deg); }
+.loja__texto > p { color: var(--sc-tinta-2); max-width: 45ch; }
+.loja__foto { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 72px var(--raio) var(--raio) var(--raio); background: var(--sc-areia); }
+.loja--foto { padding-block: var(--e-5); }
+.loja__links { display: flex; flex-wrap: wrap; gap: 0 var(--e-5); }
+.loja__links a { display: inline-flex; align-items: center; min-height: 48px; color: var(--sc-marrom); font-weight: 600; text-underline-offset: 4px; }
+.loja__links a:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: 4px; }
 .lojas__nota { margin-top: var(--e-5); color: var(--sc-tinta-2); }
 .lojas__nota a { display: inline-flex; align-items: center; min-height: 48px; color: var(--sc-marrom); font-weight: 600; text-underline-offset: 4px; }
 .lojas__nota a:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: 4px; }
@@ -156,8 +164,16 @@ h3 { font-size: var(--t-xl); }
 .foto--gelae { justify-self: center; order: -1; width: min(46vw, 190px); rotate: 9deg; opacity: min(calc(var(--cone) * 3), 1); transform: translateY(calc((var(--cone) - 1) * 46%)); }
 .casquinha-grande { width: 100%; height: auto; }
 
+/* ---------- Projeto da loja ---------- */
+.projeto { position: relative; margin-top: -72px; padding-bottom: calc(var(--e-7) + 64px); background: var(--ge-verde); color: var(--ge-creme); }
+.projeto__quadro { display: grid; justify-items: center; gap: var(--e-4); }
+.projeto__img { width: min(100%, 820px); height: auto; }
+.projeto .foto__img { height: auto; aspect-ratio: 16 / 9; border-radius: var(--raio) 120px var(--raio) var(--raio); }
+.projeto figcaption { display: grid; justify-items: center; gap: var(--e-3); font-size: var(--t-lg); font-weight: 600; }
+.projeto figcaption::before { content: ""; width: 56px; height: 4px; border-radius: 4px; background: var(--ge-laranja); }
+
 /* ---------- Monte o seu Gelaê ---------- */
-.monte { position: relative; margin-top: -64px; padding-block: var(--e-8) var(--e-9); background: var(--ge-folha); color: var(--ge-creme); border-radius: 50% / 64px; }
+.monte { position: relative; z-index: 1; margin-top: -64px; padding-block: var(--e-8) var(--e-9); background: var(--ge-folha); color: var(--ge-creme); border-radius: 50% / 64px; }
 .monte__grade { display: grid; gap: var(--e-4); align-items: center; }
 .monte h2 { color: var(--ge-creme); max-width: 15ch; }
 .escolha { padding: 0; border: 0; min-width: 0; margin-top: var(--e-4); }
@@ -169,45 +185,121 @@ h3 { font-size: var(--t-xl); }
 .opcoes input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .opcoes label:has(input:checked) { background: var(--ge-claro); color: var(--ge-verde); border-color: var(--ge-claro); }
 .opcoes label:has(input:focus-visible) { outline: 3px solid var(--ge-creme); outline-offset: 3px; }
-.monte__nota { margin-top: var(--e-4); color: var(--ge-claro); max-width: 34ch; }
-.monte__nota--shake { display: none; }
+.opcoes label, .shakes h3 { white-space: nowrap; }
+.opcoes--duplas { grid-template-columns: minmax(0, 1fr); }
+.opcoes--shake { display: flex; flex-wrap: wrap; }
+.opcoes--shake label { gap: var(--e-2); padding: 0 var(--e-4) 0 var(--e-3); }
+/* gota: a cor do sabor, com a calda por cima */
+.gota { flex: none; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(180deg, var(--calda) 38%, var(--cor) 38%); box-shadow: 0 0 0 2px var(--ge-creme); }
 .monte__escolhido { font-family: var(--font-titulo); font-size: var(--t-xl); line-height: 1.2; min-height: 1.2em; }
 .monte__vitrine { position: relative; justify-self: center; height: clamp(270px, 40svh, 380px); aspect-ratio: 300 / 460; }
 .brilho { position: absolute; inset: -4% -30%; border-radius: 50%; opacity: 0; transition: opacity var(--longo) var(--curva); }
 .brilho--baunilha { background: radial-gradient(closest-side, color-mix(in srgb, var(--luz-baunilha) 55%, transparent), transparent); }
 .brilho--chocolate { background: radial-gradient(closest-side, color-mix(in srgb, var(--luz-chocolate) 60%, transparent), transparent); }
 .brilho--misto { background: radial-gradient(closest-side at 42% 46%, color-mix(in srgb, var(--luz-baunilha) 42%, transparent), color-mix(in srgb, var(--luz-baunilha) 14%, transparent) 55%, transparent), radial-gradient(closest-side at 58% 56%, color-mix(in srgb, var(--luz-chocolate) 50%, transparent), color-mix(in srgb, var(--luz-chocolate) 16%, transparent) 55%, transparent); }
-.brilho--shake { background: radial-gradient(closest-side, color-mix(in srgb, var(--luz-shake) 50%, transparent), transparent); }
+.brilho--shake { background: radial-gradient(closest-side, color-mix(in srgb, var(--shake-cor) 45%, transparent), transparent); }
 .monte__desenho { position: relative; width: 100%; height: 100%; overflow: visible; }
-.vaso, .sabor, .sorvete { transition: opacity var(--curto) var(--curva), transform var(--entrada) var(--curva); }
-.sorvete { transform-box: view-box; }
-.vaso--cestinha, .vaso--milkshake, .sabor--chocolate, .sabor--misto { opacity: 0; }
-.brilho--baunilha { opacity: 1; }
+.vaso, .sabor, .dupla { transition: opacity var(--curto) var(--curva), transform var(--entrada) var(--curva); }
+.shake__cor { fill: var(--shake-cor); transition: fill var(--curto) var(--curva); }
+.shake__calda { fill: var(--shake-calda); opacity: 0.85; transition: fill var(--curto) var(--curva); }
+.shake__fio { fill: none; stroke: var(--shake-calda); stroke-width: 6; stroke-linecap: round; transition: stroke var(--curto) var(--curva); }
 
-/* Escolhas: pelo atributo que o JavaScript põe, e por :has quando ele não roda */
-.monte[data-tipo="cestinha"] .vaso--casquinha, .monte:has(#tipo-cestinha:checked) .vaso--casquinha { opacity: 0; }
-.monte[data-tipo="cestinha"] .vaso--cestinha, .monte:has(#tipo-cestinha:checked) .vaso--cestinha { opacity: 1; }
-.monte[data-tipo="cestinha"] .sorvete, .monte:has(#tipo-cestinha:checked) .sorvete { transform: translateY(116px); }
-.monte[data-tipo="milkshake"] .vaso--casquinha, .monte:has(#tipo-milkshake:checked) .vaso--casquinha,
-.monte[data-tipo="milkshake"] .sorvete, .monte:has(#tipo-milkshake:checked) .sorvete { opacity: 0; }
-.monte[data-tipo="milkshake"] .vaso--milkshake, .monte:has(#tipo-milkshake:checked) .vaso--milkshake { opacity: 1; }
-.monte[data-tipo="milkshake"] .escolha--sabor, .monte:has(#tipo-milkshake:checked) .escolha--sabor { display: none; }
-.monte[data-tipo="milkshake"] .monte__nota--shake, .monte:has(#tipo-milkshake:checked) .monte__nota--shake { display: block; }
-.monte[data-sabor="chocolate"] .sabor--baunilha, .monte:has(#sabor-chocolate:checked) .sabor--baunilha,
-.monte[data-sabor="misto"] .sabor--baunilha, .monte:has(#sabor-misto:checked) .sabor--baunilha { opacity: 0; }
-.monte[data-sabor="chocolate"] .sabor--chocolate, .monte:has(#sabor-chocolate:checked) .sabor--chocolate { opacity: 1; }
-.monte[data-sabor="misto"] .sabor--misto, .monte:has(#sabor-misto:checked) .sabor--misto { opacity: 1; }
-.monte[data-sabor="chocolate"] .brilho--baunilha, .monte:has(#sabor-chocolate:checked) .brilho--baunilha,
-.monte[data-sabor="misto"] .brilho--baunilha, .monte:has(#sabor-misto:checked) .brilho--baunilha,
-.monte[data-tipo="milkshake"] .brilho--baunilha, .monte:has(#tipo-milkshake:checked) .brilho--baunilha { opacity: 0; }
-.monte[data-sabor="chocolate"]:not([data-tipo="milkshake"]) .brilho--chocolate { opacity: 1; }
-.monte[data-sabor="misto"]:not([data-tipo="milkshake"]) .brilho--misto { opacity: 1; }
-.monte[data-tipo="milkshake"] .brilho--shake { opacity: 1; }
-html:not(.js) .monte:has(#sabor-chocolate:checked):not(:has(#tipo-milkshake:checked)) .brilho--chocolate { opacity: 1; }
-html:not(.js) .monte:has(#sabor-misto:checked):not(:has(#tipo-milkshake:checked)) .brilho--misto { opacity: 1; }
-html:not(.js) .monte:has(#tipo-milkshake:checked) .brilho--shake { opacity: 1; }
-.monte__desenho.troca .vaso, .monte__desenho.troca .sorvete > .sabor { animation: assenta var(--entrada) var(--curva); }
+/* Tudo começa apagado; cada escolha acende o que é dela. O JavaScript põe os atributos; sem ele, :has resolve. */
+.monte { --shake-cor: var(--shake-inicial); --shake-calda: var(--shake-calda-inicial); }
+.vaso, .sabor, .dupla { opacity: 0; }
+.escolha--sabor, .escolha--dupla, .escolha--shake { display: none; }
+.monte[data-tipo="casquinha"] .vaso--casquinha,
+.monte:has(#tipo-casquinha:checked) .vaso--casquinha { opacity: 1; }
+.monte[data-tipo="casquinha"] .escolha--sabor,
+.monte:has(#tipo-casquinha:checked) .escolha--sabor { display: block; }
+.monte[data-tipo="casquinha"][data-sabor="baunilha"] .sabor--baunilha,
+.monte:has(#tipo-casquinha:checked):has(#sabor-baunilha:checked) .sabor--baunilha,
+.monte[data-tipo="casquinha"][data-sabor="baunilha"] .brilho--baunilha,
+.monte:has(#tipo-casquinha:checked):has(#sabor-baunilha:checked) .brilho--baunilha { opacity: 1; }
+.monte[data-tipo="casquinha"][data-sabor="chocolate"] .sabor--chocolate,
+.monte:has(#tipo-casquinha:checked):has(#sabor-chocolate:checked) .sabor--chocolate,
+.monte[data-tipo="casquinha"][data-sabor="chocolate"] .brilho--chocolate,
+.monte:has(#tipo-casquinha:checked):has(#sabor-chocolate:checked) .brilho--chocolate { opacity: 1; }
+.monte[data-tipo="casquinha"][data-sabor="misto"] .sabor--misto,
+.monte:has(#tipo-casquinha:checked):has(#sabor-misto:checked) .sabor--misto,
+.monte[data-tipo="casquinha"][data-sabor="misto"] .brilho--misto,
+.monte:has(#tipo-casquinha:checked):has(#sabor-misto:checked) .brilho--misto { opacity: 1; }
+.monte[data-tipo="cestinha"] .vaso--cestinha,
+.monte:has(#tipo-cestinha:checked) .vaso--cestinha,
+.monte[data-tipo="cestinha"] .brilho--misto,
+.monte:has(#tipo-cestinha:checked) .brilho--misto { opacity: 1; }
+.monte[data-tipo="cestinha"] .escolha--dupla,
+.monte:has(#tipo-cestinha:checked) .escolha--dupla { display: block; }
+.monte[data-tipo="cestinha"][data-dupla="cb"] .dupla--cb,
+.monte:has(#tipo-cestinha:checked):has(#dupla-cb:checked) .dupla--cb { opacity: 1; }
+.monte[data-tipo="cestinha"][data-dupla="cm"] .dupla--cm,
+.monte:has(#tipo-cestinha:checked):has(#dupla-cm:checked) .dupla--cm { opacity: 1; }
+.monte[data-tipo="cestinha"][data-dupla="bm"] .dupla--bm,
+.monte:has(#tipo-cestinha:checked):has(#dupla-bm:checked) .dupla--bm { opacity: 1; }
+.monte[data-tipo="milkshake"] .vaso--milkshake,
+.monte:has(#tipo-milkshake:checked) .vaso--milkshake,
+.monte[data-tipo="milkshake"] .brilho--shake,
+.monte:has(#tipo-milkshake:checked) .brilho--shake { opacity: 1; }
+.monte[data-tipo="milkshake"] .escolha--shake,
+.monte:has(#tipo-milkshake:checked) .escolha--shake { display: block; }
+/* cores do milk-shake quando não há JavaScript; com ele, vêm de js/config.js */
+html:not(.js) .monte:has(#shake-chocolate:checked) { --shake-cor: var(--s-chocolate); --shake-calda: var(--c-chocolate); }
+html:not(.js) .monte:has(#shake-uva:checked) { --shake-cor: var(--s-uva); --shake-calda: var(--c-uva); }
+html:not(.js) .monte:has(#shake-morango:checked) { --shake-cor: var(--s-morango); --shake-calda: var(--c-morango); }
+html:not(.js) .monte:has(#shake-ovomaltine:checked) { --shake-cor: var(--s-ovomaltine); --shake-calda: var(--c-ovomaltine); }
+html:not(.js) .monte:has(#shake-maracuja:checked) { --shake-cor: var(--s-maracuja); --shake-calda: var(--c-maracuja); }
+html:not(.js) .monte:has(#shake-abacaxi:checked) { --shake-cor: var(--s-abacaxi); --shake-calda: var(--c-abacaxi); }
+html:not(.js) .monte:has(#shake-ninho:checked) { --shake-cor: var(--s-ninho); --shake-calda: var(--c-ninho); }
+html:not(.js) .monte:has(#shake-oreo:checked) { --shake-cor: var(--s-oreo); --shake-calda: var(--c-oreo); }
+html:not(.js) .monte:has(#shake-torta-de-limao:checked) { --shake-cor: var(--s-torta-de-limao); --shake-calda: var(--c-torta-de-limao); }
+html:not(.js) .monte:has(#shake-leite-condensado:checked) { --shake-cor: var(--s-leite-condensado); --shake-calda: var(--c-leite-condensado); }
+.monte__desenho.troca .vaso, .monte__desenho.troca .sabor, .monte__desenho.troca .dupla { animation: assenta var(--entrada) var(--curva); }
 @keyframes assenta { from { transform: translateY(-10px); } to { transform: none; } }
+
+/* ---------- Cardápio: vitrine de produtos e balcão dos milk-shakes ---------- */
+.cardapio { --curva-fim: 56px; position: relative; margin-top: -64px; padding-top: calc(64px + var(--e-8)); background: var(--ge-creme); color: var(--ge-verde); border-radius: 0 0 50% 50% / 0 0 var(--curva-fim) var(--curva-fim); }
+.cardapio h2, .cardapio h3 { color: var(--ge-verde); }
+.desenhos { position: absolute; }
+.itens { display: grid; gap: var(--e-7); margin-top: var(--e-6); }
+.item { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: start; gap: var(--e-5); }
+.item:not(:has(.item__nicho)) { grid-template-columns: minmax(0, 1fr); }
+/* o nicho: arco iluminado por cima, com a borda laranja do balcão embaixo */
+.item__nicho { position: relative; height: 196px; border-radius: 50% 50% var(--raio-sm) var(--raio-sm) / 30% 30% var(--raio-sm) var(--raio-sm); overflow: clip; background: radial-gradient(90% 55% at 50% 42%, var(--nicho-luz), transparent), var(--ge-verde); }
+.item__nicho::after { content: ""; position: absolute; inset: auto 0 0; height: 14px; background: var(--ge-laranja); }
+.item__arte { position: absolute; z-index: 1; left: 4%; bottom: 10px; width: 92%; height: 84%; overflow: visible; transition: transform var(--entrada) var(--curva); }
+.item__texto { display: grid; gap: var(--e-3); }
+.item__nome { display: grid; justify-items: start; gap: var(--e-1); }
+.item h3 span { font-family: var(--font-texto); font-size: var(--t-md); letter-spacing: 0; white-space: nowrap; }
+.preco { font-family: var(--font-titulo); font-size: var(--t-2xl); line-height: 1.2; white-space: nowrap; }
+.preco small { font-family: var(--font-texto); font-size: var(--t-md); font-weight: 600; }
+.item dl { display: grid; gap: var(--e-3); margin: 0; padding-top: var(--e-3); border-top: 1px solid var(--ge-pistache); }
+.item dt { font-weight: 600; color: var(--ge-folha); }
+.item dd { margin: 0; line-height: 1.45; }
+.copo { --cor: var(--shake-inicial); --calda: var(--shake-calda-inicial); }
+.copo__cor { fill: var(--cor); }
+.copo__calda { fill: var(--calda); opacity: 0.85; }
+.copo__fio { fill: none; stroke: var(--calda); stroke-width: 6; stroke-linecap: round; }
+.shakes { margin-top: var(--e-8); padding: var(--e-7) 0 calc(var(--e-7) + var(--curva-fim)); background: radial-gradient(70% 420px at 70% 180px, var(--ge-folha), transparent), var(--ge-verde); color: var(--ge-creme); border-radius: 50% 50% 50% 50% / 48px 48px var(--curva-fim) var(--curva-fim); }
+.shakes__palco { --balcao: 184px; position: relative; }
+.shakes__balcao { position: absolute; inset: auto 0 0; height: var(--balcao); background: repeating-linear-gradient(90deg, var(--ge-folha) 0 7px, var(--ge-verde) 7px 9px); }
+.shakes__balcao svg { display: block; width: 100%; height: 100%; }
+.balcao__frente { fill: var(--ge-laranja); }
+.balcao__luz { fill: none; stroke: var(--ge-luz); stroke-width: 4; vector-effect: non-scaling-stroke; }
+.balcao__luz--aura { stroke-width: 16; opacity: 0.35; }
+.shakes__grade { position: relative; display: grid; gap: var(--e-5); }
+.cardapio .shakes h3 { color: var(--ge-creme); font-size: var(--t-2xl); }
+.shakes__tamanhos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; color: var(--ge-verde); }
+.shakes__tamanhos li { display: grid; justify-items: center; align-content: end; }
+.shakes__tamanhos .copo { width: auto; height: 210px; margin-bottom: -4px; }
+.shakes__tamanhos li:first-child .copo { height: 162px; }
+.shakes__tamanhos li:nth-child(2) .copo { height: 186px; }
+.shakes__tamanho { height: 40px; padding-top: 12px; font-weight: 600; line-height: 1.4; }
+.shakes__tamanhos .preco { height: calc(var(--balcao) - 40px); font-size: var(--t-xl); line-height: 1.3; }
+.shakes__tamanho:last-child { height: var(--balcao); padding-top: 28px; }
+.shakes__sabores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-4); margin-top: var(--e-6); }
+.shakes__sabores li { display: flex; align-items: center; gap: var(--e-3); font-weight: 600; line-height: 1.25; }
+.shakes__sabores .copo { flex: none; width: 26px; height: 68px; }
+@media (hover: hover) { .item:hover .item__arte { transform: translateY(-8px); } }
 
 /* ---------- Alugue sua loja ---------- */
 .locacao { padding-block: var(--e-8); }
@@ -221,15 +313,16 @@ html:not(.js) .monte:has(#tipo-milkshake:checked) .brilho--shake { opacity: 1; }
 .chegar { padding-top: 0; }
 .chegar__grade { display: grid; gap: var(--e-5); }
 .chegar__dados { display: grid; gap: var(--e-4); }
-.chegar__endereco { font-size: var(--t-lg); }
+.chegar__endereco { font-family: var(--font-titulo); font-size: var(--t-xl); line-height: 1.25; text-wrap: balance; }
 .chegar__horario li { padding: var(--e-2) 0; border-top: 1px solid var(--sc-areia); }
 .chegar .botao { justify-self: start; }
 
 /* ---------- Rodapé ---------- */
 .rodape { padding-block: var(--e-8) var(--e-6); background: var(--sc-tinta); color: var(--sc-creme); border-radius: 50% 50% 0 0 / 48px 48px 0 0; }
 .rodape__grade { display: grid; gap: var(--e-5); }
-.rodape__marcas { display: flex; gap: var(--e-3); }
-.rodape .logo { width: 64px; height: 64px; }
+.rodape__marcas { display: flex; align-items: center; gap: var(--e-4); }
+.rodape .logo-sc { height: 72px; }
+.rodape .logo-ge img { height: 72px; }
 .rodape__links { display: grid; }
 .rodape__links a { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 5px; }
 .rodape__links a:hover { color: var(--ge-claro); }
@@ -259,7 +352,28 @@ body { padding-bottom: calc(var(--barra-alt) + env(safe-area-inset-bottom)); }
   .eventos { border-radius: 50% / 96px; padding-block: var(--e-9); }
   .eventos__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-8); }
   .passagem { --serra-top: 38svh; --pingo: 220px; }
-  .cena { width: 100%; margin-left: 0; }
+  .abertura__grade { grid-template-columns: minmax(0, 1fr) auto; gap: var(--e-6); padding-block: var(--e-6) var(--e-7); align-items: center; }
+  .abertura__texto { gap: var(--e-4); padding-bottom: var(--e-8); }
+  .foto--abertura { width: min(42vw, (100svh - 200px) * 0.75, 520px); min-width: 300px; border-radius: 96px var(--raio) var(--raio) var(--raio); }
+  .logo-sc { height: 58px; }
+  .logo-ge img { height: 52px; }
+  .projeto { margin-top: -120px; padding-bottom: calc(var(--e-8) + var(--e-9)); }
+  .loja--foto { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--e-5); }
+  .opcoes--duplas { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .cardapio { --curva-fim: 96px; margin-top: calc(var(--e-9) * -1); padding-top: calc(var(--e-9) + var(--e-8)); }
+  .itens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-8) var(--e-7); margin-top: var(--e-7); }
+  .item, .item:not(:has(.item__nicho)) { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .item__nicho { height: 380px; border-radius: 50% 50% var(--raio) var(--raio) / 48% 48% var(--raio) var(--raio); }
+  .item__nicho::after { height: 20px; }
+  .item__arte { bottom: 14px; height: 87%; }
+  .item__nome { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--e-3); min-height: calc(var(--t-xl) * 2.4); }
+  .shakes { margin-top: var(--e-9); padding-top: var(--e-8); border-radius: 50% 50% 50% 50% / 80px 80px var(--curva-fim) var(--curva-fim); }
+  .shakes__palco { --balcao: 224px; }
+  .shakes__tamanhos .copo { height: 340px; margin-bottom: -8px; }
+  .shakes__tamanhos li:first-child .copo { height: 262px; }
+  .shakes__tamanhos li:nth-child(2) .copo { height: 300px; }
+  .shakes__tamanhos .preco { font-size: var(--t-2xl); line-height: 1.1; }
+  .shakes__sabores { margin-top: var(--e-7); }
   .gelae__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-8); }
   .monte__grade { grid-template: "titulo vitrine" auto "opcoes vitrine" 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--e-8); row-gap: var(--e-5); align-items: start; }
   .monte__vitrine { grid-area: vitrine; height: clamp(420px, 64svh, 600px); align-self: center; }
@@ -273,6 +387,11 @@ body { padding-bottom: calc(var(--barra-alt) + env(safe-area-inset-bottom)); }
   .rodape__fim { grid-column: 1 / -1; }
 }
 @media (min-width: 60rem) {
+  .itens { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .item h3 { font-size: 1.45rem; }
+  .shakes__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .cardapio .shakes h3 { align-self: center; padding-bottom: var(--balcao); font-size: calc(var(--t-hero) * 0.9); }
+  .shakes__sabores { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--e-5); }
   .blocos { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--e-4); }
   .bloco--compras { grid-column: 1 / 8; grid-row: span 2; border-radius: 200px var(--raio) var(--raio) var(--raio); }
   .bloco--compras .bloco__link { margin-top: 0; }
@@ -282,36 +401,29 @@ body { padding-bottom: calc(var(--barra-alt) + env(safe-area-inset-bottom)); }
   .bloco--eventos { grid-column: 8 / 11; }
   .bloco--sabores { grid-column: 11 / 13; padding: var(--e-5); }
   .bloco--sabores .bloco__arte { max-height: 130px; }
+  .abertura__frase { font-size: var(--t-xl); max-width: 30ch; }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) { .abertura h1 { font-size: calc(var(--t-hero) * 0.78); } }
+@media (min-width: 60rem) and (max-width: 69.99rem) { .bloco--sabores { padding: var(--e-4); } .bloco--sabores h3 { font-size: var(--t-lg); } }
+@media (min-width: 70rem) {
   .topo__nav { display: flex; margin-right: var(--e-3); }
   .menu { display: none; }
-  /* o desenho fica atrás do texto, inteiro, preso embaixo */
-  .abertura { position: relative; display: grid; min-height: clamp(600px, calc(100svh - 106px), 1000px); }
-  .abertura__texto { position: relative; z-index: 1; align-content: start; padding-top: var(--e-7); }
-  .abertura h1 { max-width: 17ch; }
-  .foto--abertura { position: absolute; inset: auto 0 0; margin: 0; }
-  .cena { height: auto; aspect-ratio: 1440 / 560; }
-  .cena__folhas { display: inline; }
-  .foto--abertura:has(.foto__img) { inset: 0; margin: 0; }
-  .foto--abertura:has(.foto__img)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--veu-forte), var(--veu-leve) 70%); }
-  .abertura__frase { font-size: var(--t-xl); max-width: 60ch; }
 }
-/* notebook de tela baixa: serra mais baixa, para não passar por trás do texto */
-@media (min-width: 60rem) and (max-height: 760px) {
-  .abertura__texto { padding-top: var(--e-6); }
-  .cena__serra { transform: scaleY(0.66); transform-origin: 0 560px; }
-  .cena__predio { transform: scale(0.8); transform-origin: 905px 512px; }
-}
+@media (max-width: 47.99rem) { .abertura__acoes .botao { padding: 0 var(--e-4); } }
+@media (min-width: 80rem) { .item__nome { min-height: 0; } }
 @media (max-width: 23rem) {
-  .logo--sc { width: 48px; height: 48px; }
-  .logo--ge { width: 36px; height: 36px; }
+  .logo-sc { height: 42px; }
+  .logo-ge img { height: 40px; }
   .topo__linha { gap: var(--e-2); }
+  .abertura__acoes { gap: var(--e-2) var(--e-3); font-size: 0.9375rem; }
+  .abertura__acoes .botao { font-size: inherit; }
   .menu summary, .topo__whats { padding: 0 var(--e-3); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js [data-surge] { opacity: 1; transform: none; transition: none; }
-  .vaso, .sabor, .sorvete, .brilho { transition: none; }
+  .item__arte, .vaso, .sabor, .dupla, .brilho, .shake__cor, .shake__calda, .shake__fio { transition: none; }
   .js .barra, .js .barra.guardada { transition: none; }
-  .monte__desenho.troca .vaso, .monte__desenho.troca .sorvete > .sabor { animation: none; }
+  .monte__desenho.troca .vaso, .monte__desenho.troca .sabor, .monte__desenho.troca .dupla { animation: none; }
 }

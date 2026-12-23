@@ -26,11 +26,46 @@
   if (S.mapa) document.getElementById('abrir-mapa').href = S.mapa;
   if (preenchido(S.horario)) itens(document.getElementById('horario'), S.horario);
 
+  const criar = (tag, texto, classe) => {
+    const el = document.createElement(tag);
+    if (texto) el.textContent = texto;
+    if (classe) el.className = classe;
+    return el;
+  };
+  const link = (href, texto) => {
+    const el = criar('a', texto);
+    el.href = href;
+    el.target = '_blank';
+    el.rel = 'noopener';
+    return el;
+  };
+
   if (Array.isArray(S.lojas)) {
     const lista = document.getElementById('lista-lojas');
-    itens(lista, S.lojas);
+    lista.replaceChildren(...S.lojas.map((dado) => {
+      const loja = typeof dado === 'string' ? { nome: dado } : dado;
+      const li = criar('li', '', loja.foto ? 'loja loja--foto' : 'loja');
+      if (loja.foto) {
+        const img = criar('img', '', 'loja__foto');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.alt = `Loja ${loja.nome}`;
+        img.src = `img/${loja.foto}`;
+        li.append(img);
+      }
+      const texto = criar('div', '', 'loja__texto');
+      texto.append(criar('h3', loja.nome));
+      if (loja.frase) texto.append(criar('p', loja.frase));
+      const contatos = criar('p', '', 'loja__links');
+      if (loja.instagram) contatos.append(link(loja.instagram, 'Instagram'));
+      if (loja.whatsapp) contatos.append(link(`https://wa.me/${loja.whatsapp}`, 'WhatsApp'));
+      [...contatos.children].forEach((el) => el.setAttribute('aria-label', `${el.textContent} da loja ${loja.nome}`));
+      if (contatos.children.length) texto.append(contatos);
+      li.append(texto);
+      return li;
+    }));
     lista.closest('section').hidden = !S.lojas.length;
-    $$('a[href="#lojas"]').forEach((a) => { a.hidden = !S.lojas.length; });
+    $$('a[href="#lojas"]').forEach((el) => { el.hidden = !S.lojas.length; });
   }
 
   const gelae = S.gelae || {};
@@ -40,8 +75,95 @@
   if (gelae.whatsapp) {
     $$('[data-gelae-whats]').forEach((a) => { a.href = `https://wa.me/${gelae.whatsapp}`; a.hidden = false; });
   }
-  const shakes = (gelae.cardapio && gelae.cardapio.milkshakes) || [];
-  if (shakes.length) document.getElementById('nota-shake').textContent = `Sabores: ${shakes.join(', ')}.`;
+
+  // ---------- Cardápio ----------
+  const cardapio = gelae.cardapio || {};
+  const comPreco = cardapio.mostrarPrecos !== false;
+  const reais = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ','));
+  const preco = (v) => {
+    if (!comPreco || typeof v !== 'number') return [];
+    const el = criar('span', '', 'preco');
+    el.append(criar('small', 'R$'), ` ${reais(v)}`);
+    return [el];
+  };
+  const desenhar = (id, classe, caixa) => {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    const use = document.createElementNS(ns, 'use');
+    svg.setAttribute('class', classe);
+    svg.setAttribute('viewBox', caixa);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMax meet');
+    svg.setAttribute('aria-hidden', 'true');
+    use.setAttribute('href', `#p-${id}`);
+    svg.append(use);
+    return svg;
+  };
+  const copo = (sabor) => {
+    const svg = desenhar('shake', 'copo', '124 34 172 452');
+    svg.style.setProperty('--cor', sabor.cor || '');
+    svg.style.setProperty('--calda', sabor.calda || sabor.cor || '');
+    return svg;
+  };
+  const emLista = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} e ${l[l.length - 1]}`);
+  const gota = (sabor) => {
+    const el = criar('span', '', 'gota');
+    el.style.setProperty('--cor', sabor.cor || '');
+    el.style.setProperty('--calda', sabor.calda || sabor.cor || '');
+    return el;
+  };
+  if (preenchido(cardapio.itens)) {
+    document.getElementById('cardapio-itens').replaceChildren(...cardapio.itens.map((item) => {
+      const li = criar('li', '', 'item');
+      if (item.desenho && document.getElementById(`p-${item.desenho}`)) {
+        const nicho = criar('div', '', 'item__nicho');
+        nicho.append(desenhar(item.desenho, 'item__arte', '80 50 240 446'));
+        li.append(nicho);
+      }
+      const nome = criar('h3', item.nome);
+      if (item.tamanho) nome.append(' ', criar('span', item.tamanho));
+      const dl = criar('dl');
+      Object.entries(item.detalhes || {}).forEach(([titulo, opcoes]) => {
+        const linha = criar('div');
+        linha.append(criar('dt', titulo), criar('dd', emLista(opcoes)));
+        dl.append(linha);
+      });
+      const linhaNome = criar('div', '', 'item__nome');
+      linhaNome.append(nome, ...preco(item.preco));
+      const texto = criar('div', '', 'item__texto');
+      texto.append(linhaNome, dl);
+      li.append(texto);
+      return li;
+    }));
+  }
+  const shake = cardapio.milkshake || {};
+  const saboresShake = shake.sabores || [];
+  if (preenchido(shake.tamanhos)) {
+    document.getElementById('shake-tamanhos').replaceChildren(...shake.tamanhos.map((t, i) => {
+      const li = criar('li');
+      // copos de vitrine: só para mostrar cores diferentes; todo sabor vale para todo tamanho
+      const sabor = saboresShake[[2, 4, 0][i % 3]] || saboresShake[0];
+      if (sabor) li.append(copo(sabor));
+      li.append(criar('span', t.nome, 'shakes__tamanho'), ...preco(t.preco));
+      return li;
+    }));
+  }
+  if (saboresShake.length) {
+    document.getElementById('shake-sabores').replaceChildren(...saboresShake.map((sabor) => {
+      const li = criar('li');
+      li.append(copo(sabor), sabor.nome);
+      return li;
+    }));
+    document.getElementById('opcoes-shake').replaceChildren(...saboresShake.map((sabor, i) => {
+      const rotulo = criar('label');
+      const opcao = criar('input');
+      opcao.type = 'radio';
+      opcao.name = 'shake';
+      opcao.value = sabor.nome;
+      opcao.checked = i === 0;
+      rotulo.append(opcao, gota(sabor), sabor.nome);
+      return rotulo;
+    }));
+  }
 
   // Foto preenchida entra no lugar do desenho.
   Object.entries(S.fotos || {}).forEach(([chave, foto]) => {
@@ -61,12 +183,12 @@
         quadro.append(vertical);
       }
       quadro.append(img);
-      const desenho = lugar.querySelector('svg');
-      if (desenho) {
-        // Na abertura e nos eventos o desenho continua guardando o tamanho do espaço.
-        if (lugar.matches('.foto--abertura, .foto--eventos')) desenho.style.visibility = 'hidden';
-        else desenho.remove();
-      }
+      const legenda = lugar.querySelector('figcaption');
+      if (legenda) legenda.remove(); // "Projeto da loja" sai quando entra a foto de verdade
+      const atual = lugar.querySelector('svg, img');
+      // Nos eventos o desenho continua guardando o tamanho do espaço.
+      if (atual && lugar.matches('.foto--eventos')) atual.style.visibility = 'hidden';
+      else if (atual) atual.remove();
       lugar.prepend(quadro);
       lugar.hidden = false;
     });
@@ -143,14 +265,25 @@
   const montagem = monte.querySelector('.monte__desenho');
   const escolhido = document.getElementById('escolhido');
   const valor = (nome) => monte.querySelector(`input[name="${nome}"]:checked`).value;
-  const TIPOS = { casquinha: 'Casquinha', cestinha: 'Cestinha' };
   const SABORES = { baunilha: 'de baunilha', chocolate: 'de chocolate', misto: 'mista' };
+  const MARCAS = ['Ovomaltine', 'Ninho', 'Oreo']; // nomes próprios continuam com maiúscula
+  const DUPLAS = { cb: 'chocolate e baunilha', cm: 'chocolate e misto', bm: 'baunilha e misto' };
   const montar = (comMovimento) => {
     const tipo = valor('tipo');
     const sabor = valor('sabor');
-    monte.dataset.tipo = tipo;
-    monte.dataset.sabor = sabor;
-    escolhido.textContent = tipo === 'milkshake' ? 'Milkshake' : `${TIPOS[tipo]} ${SABORES[sabor]}`;
+    const dupla = valor('dupla');
+    const nomeShake = valor('shake');
+    Object.assign(monte.dataset, { tipo, sabor, dupla });
+    const cores = saboresShake.find((s) => s.nome === nomeShake);
+    if (cores && cores.cor) {
+      monte.style.setProperty('--shake-cor', cores.cor);
+      monte.style.setProperty('--shake-calda', cores.calda || cores.cor);
+    }
+    escolhido.textContent = {
+      casquinha: `Casquinha ${SABORES[sabor]}`,
+      cestinha: `Cestinha de ${DUPLAS[dupla]}`,
+      milkshake: `Milk-shake de ${MARCAS.includes(nomeShake) ? nomeShake : nomeShake.toLowerCase()}`
+    }[tipo];
     if (!comMovimento || menosMovimento.matches) return;
     montagem.classList.remove('troca');
     void montagem.getBoundingClientRect();

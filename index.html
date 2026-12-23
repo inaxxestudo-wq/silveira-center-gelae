@@ -10,17 +10,18 @@
   <meta property="og:description" content="Compras, diversão e eventos em Aratuba-CE. Em breve, o Gelaê Casquinha. Proposta de página, ainda não oficial.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:image" content="https://inaxxestudo-wq.github.io/silveira-center-gelae/og-image.png">
+  <meta property="og:image" content="https://inaxxestudo-wq.github.io/silveira-center-gelae/og-image.jpg">
   <meta property="og:url" content="https://inaxxestudo-wq.github.io/silveira-center-gelae/">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Silveira Center e Gelaê Casquinha">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#6E4A3C">
-  <link rel="icon" href="img/logo-silveira-center.webp" type="image/webp">
+  <link rel="icon" href="img/icone-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="img/icone-180.png">
   <link rel="preload" href="fonts/yeseva-one-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/urbanist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261223">
+  <link rel="stylesheet" href="css/styles.css?v=20261223-4">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -30,14 +31,16 @@
   <header class="topo">
     <div class="container topo__linha">
       <a class="topo__marcas" href="#inicio" aria-label="Silveira Center, voltar ao início">
-        <img class="logo logo--sc" src="img/logo-silveira-center.webp" width="56" height="56" alt="Silveira Center Shopping">
-        <img class="logo logo--ge" src="img/logo-gelae.webp" width="40" height="40" alt="Gelaê Casquinha">
+        <img class="logo-sc" src="img/logo-silveira.webp" width="440" height="219" alt="Silveira Center">
+        <span class="logo-ge"><img src="img/logo-gelae-casquinha.webp" width="320" height="366" alt="Gelaê Casquinha"></span>
       </a>
       <nav class="topo__nav" aria-label="Seções">
         <a href="#encontra">O que tem</a>
         <a href="#eventos">Eventos</a>
         <a href="#gelae">Gelaê</a>
+        <a href="#cardapio">Cardápio</a>
         <a href="#locacao">Alugue uma loja</a>
+        <a href="#chegar" data-se="endereco">Como chegar</a>
       </nav>
       <a class="botao botao--pequeno topo__whats" href="https://wa.me/5585999243456?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20do%20Silveira%20Center%20e%20quero%20saber%20mais." data-wa="visita">WhatsApp</a>
       <details class="menu">
@@ -47,18 +50,20 @@
           <a href="#lojas">Lojas</a>
           <a href="#eventos">Eventos</a>
           <a href="#gelae">Gelaê</a>
+          <a href="#cardapio">Cardápio</a>
           <a href="#locacao">Alugue uma loja</a>
-          <a href="#chegar" data-se="endereco" hidden>Como chegar</a>
+          <a href="#chegar" data-se="endereco">Como chegar</a>
         </nav>
       </details>
     </div>
   </header>
 
   <main id="conteudo">
-    <!-- 1. Abertura: a serra ao anoitecer, com a fachada acesa ao pé -->
+    <!-- 1. Abertura: a foto da fachada em pé, com a serra atrás -->
     <section class="abertura" id="inicio" aria-labelledby="titulo-abertura">
-      <div class="container abertura__texto">
-        <h1 id="titulo-abertura">Seu novo destino em Aratuba</h1>
+      <div class="container abertura__grade">
+      <div class="abertura__texto">
+        <h1 id="titulo-abertura">Seu novo destino em&nbsp;Aratuba</h1>
         <p class="abertura__frase">Compras, diversão e eventos num só lugar. <span data-gelae="em-breve">E, em breve, o Gelaê.</span><span data-gelae="aberto" hidden>E sorvete no Gelaê.</span></p>
         <div class="abertura__acoes">
           <a class="botao botao--claro" href="https://wa.me/5585999243456?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20do%20Silveira%20Center%20e%20quero%20saber%20mais." data-wa="visita">Falar no WhatsApp</a>
@@ -66,64 +71,15 @@
         </div>
       </div>
       <figure class="foto foto--abertura" data-foto="fachada">
-        <svg class="cena" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs>
-            <radialGradient id="sol" cx="0.5" cy="0.5" r="0.5">
-              <stop offset="0" stop-color="#F8DDBF" stop-opacity="0.95"/>
-              <stop offset="0.4" stop-color="#EFC9A8" stop-opacity="0.42"/><stop offset="0.75" stop-color="#EFC9A8" stop-opacity="0.1"/>
-              <stop offset="1" stop-color="#EFC9A8" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="vidro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEBC6"/><stop offset="1" stop-color="#F3BF7C"/></linearGradient>
-            <radialGradient id="janela" cx="0.5" cy="0.5" r="0.5">
-              <stop offset="0" stop-color="#FFE2B0" stop-opacity="0.9"/>
-              <stop offset="1" stop-color="#FFE2B0" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle cx="1010" cy="300" r="260" fill="url(#sol)"/>
-          <g class="cena__serra">
-          <path fill="#A9775F" d="M0 286 C93 286 126 214 150 214 C169 214 196 262 270 262 C363 262 396 176 420 176 C442 176 473 250 560 250 C647 250 678 188 700 188 C719 188 746 244 820 244 C919 244 954 130 980 130 C1004 130 1037 238 1130 238 C1217 238 1248 180 1270 180 C1297 180 1335 252 1440 252 V560 H0Z"/>
-          <path fill="#86564A" d="M0 330 C68 330 92 292 110 292 C132 292 163 352 250 352 C343 352 376 262 400 262 C426 262 461 344 560 344 C641 344 669 286 690 286 C714 286 747 350 840 350 C945 350 983 252 1010 252 C1039 252 1078 340 1190 340 C1277 340 1308 280 1330 280 C1348 280 1372 318 1440 318 V560 H0Z"/>
-          <path fill="#5E3A2C" d="M0 402 C118 402 160 344 190 344 C220 344 262 410 380 410 C492 410 531 356 560 356 C592 356 636 412 760 412 C865 412 903 366 930 366 C960 366 1002 410 1120 410 C1232 410 1271 350 1300 350 C1322 350 1353 392 1440 392 V560 H0Z"/>
-          </g>
-          <!-- fachada acesa ao pé da serra: três níveis, sem copiar logo nem letreiros -->
-          <g class="cena__predio">
-            <ellipse cx="905" cy="400" rx="250" ry="190" fill="url(#janela)" opacity="0.5"/>
-            <ellipse cx="905" cy="510" rx="210" ry="16" fill="#F6CF97" opacity="0.28"/>
-            <g transform="translate(775 172)">
-              <rect x="0" y="30" width="260" height="308" fill="#4A2E20"/>
-              <rect x="20" y="46" width="100" height="72" fill="url(#vidro)"/><path d="M53 46V118M87 46V118M20 66H120" stroke="#4A2E20" stroke-width="3"/><rect x="140" y="46" width="100" height="72" fill="url(#vidro)"/><path d="M173 46V118M207 46V118M140 66H240" stroke="#4A2E20" stroke-width="3"/>
-              <rect x="20" y="140" width="100" height="88" fill="url(#vidro)"/><path d="M53 140V228M87 140V228M20 162H120" stroke="#4A2E20" stroke-width="3"/><rect x="140" y="140" width="100" height="88" fill="url(#vidro)"/><path d="M173 140V228M207 140V228M140 162H240" stroke="#4A2E20" stroke-width="3"/>
-              <rect x="20" y="256" width="100" height="82" fill="url(#vidro)"/><path d="M70 256V338M20 274H120" stroke="#4A2E20" stroke-width="3"/><rect x="140" y="256" width="100" height="82" fill="url(#vidro)"/><path d="M190 256V338M140 274H240" stroke="#4A2E20" stroke-width="3"/>
-              <!-- vitrines do térreo -->
-              <path d="M20 322H120V338H20Z" fill="#7C472D"/>
-              <path d="M34 322V304Q34 298 40 298H54Q60 298 60 304V322ZM80 322V292H102V322Z" fill="#B77F65"/><path d="M40 298Q41 288 47 288Q53 288 54 298" fill="none" stroke="#7C472D" stroke-width="3"/>
-              <circle cx="184" cy="308" r="3.5" fill="#4A2E20"/><circle cx="196" cy="308" r="3.5" fill="#4A2E20"/>
-              <rect x="0" y="34" width="20" height="304" fill="#EBD9C5"/><rect x="14" y="34" width="6" height="304" fill="#CDB195"/><rect x="120" y="34" width="20" height="304" fill="#EBD9C5"/><rect x="134" y="34" width="6" height="304" fill="#CDB195"/><rect x="240" y="34" width="20" height="304" fill="#EBD9C5"/><rect x="254" y="34" width="6" height="304" fill="#CDB195"/>
-              <!-- topo e marquises escuras -->
-              <path d="M-8 0H268V36H-8Z" fill="#2E1B12"/><path d="M-8 32H268V36H-8Z" fill="#7C472D"/>
-              <text x="130" y="25" text-anchor="middle" fill="#FAF2EC" font-family="Yeseva One, Georgia, serif" font-size="23">Silveira Center</text>
-              <path d="M-12 118H272V132H-12Z" fill="#2E1B12"/>
-              <path d="M-20 228H280V246H-20Z" fill="#2E1B12"/><path d="M-20 243H280V247H-20Z" fill="#F6CF97" opacity="0.7"/>
-              <!-- guarda-corpo da sacada -->
-              <path d="M6 196V226M16 196V226M26 196V226M36 196V226M46 196V226M56 196V226M66 196V226M76 196V226M86 196V226M96 196V226M106 196V226M116 196V226M126 196V226M136 196V226M146 196V226M156 196V226M166 196V226M176 196V226M186 196V226M196 196V226M206 196V226M216 196V226M226 196V226M236 196V226M246 196V226" stroke="#2E1B12" stroke-width="2"/><path d="M-10 195H270" stroke="#2E1B12" stroke-width="5" stroke-linecap="round"/>
-            </g>
-            <g fill="#4D5A2B"><path d="M742 512C716 494 716 466 730 452C748 464 756 490 742 512ZM742 512C764 500 774 478 768 460C750 468 740 490 742 512Z"/><path d="M1068 512C1042 494 1042 466 1056 452C1074 464 1082 490 1068 512ZM1068 512C1090 500 1100 478 1094 460C1076 468 1066 490 1068 512Z"/></g>
-          </g>
-          <!-- folhas em primeiro plano, só em tela larga -->
-          <g class="cena__folhas">
-          <g fill="#3F4A22">
-            <path d="M-20 520 C 40 420, 150 380, 250 400 C 190 470, 80 520, -20 520Z"/>
-            <path d="M60 560 C 90 470, 170 430, 250 440 C 220 510, 140 560, 60 560Z" fill="#4D5A2B"/>
-            <path d="M1460 500 C 1380 420, 1270 400, 1180 430 C 1250 490, 1360 520, 1460 500Z"/>
-          </g>
-          <g fill="none" stroke="#5E6A37" stroke-width="2" opacity="0.8">
-            <path d="M-10 515 C 70 460, 160 420, 240 402"/>
-            <path d="M1450 497 C 1370 460, 1270 440, 1190 432"/>
-          </g>
-          </g>
-          <path fill="#FAF2EC" d="M0 500 C 300 470 520 548 780 530 C 1040 512 1220 476 1440 498 V560 H0Z"/>
-        </svg>
+        <img class="foto__img" src="img/fachada-960.webp" srcset="img/fachada-720.webp 720w, img/fachada-960.webp 960w" sizes="(min-width: 48rem) 42vw, 92vw" width="960" height="1280" alt="Fachada do Silveira Center: prédio de vidro com o letreiro iluminado, sob o céu azul" fetchpriority="high">
       </figure>
+      </div>
+      <svg class="cena" viewBox="0 170 1440 390" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#74463A" d="M0 286 C93 286 126 214 150 214 C169 214 196 262 270 262 C363 262 396 176 420 176 C442 176 473 250 560 250 C647 250 678 188 700 188 C719 188 746 244 820 244 C919 244 954 130 980 130 C1004 130 1037 238 1130 238 C1217 238 1248 180 1270 180 C1297 180 1335 252 1440 252 V560 H0Z"/>
+          <path fill="#5E6A37" d="M0 330 C68 330 92 292 110 292 C132 292 163 352 250 352 C343 352 376 262 400 262 C426 262 461 344 560 344 C641 344 669 286 690 286 C714 286 747 350 840 350 C945 350 983 252 1010 252 C1039 252 1078 340 1190 340 C1277 340 1308 280 1330 280 C1348 280 1372 318 1440 318 V560 H0Z"/>
+          <path fill="#46512A" d="M0 402 C118 402 160 344 190 344 C220 344 262 410 380 410 C492 410 531 356 560 356 C592 356 636 412 760 412 C865 412 903 366 930 366 C960 366 1002 410 1120 410 C1232 410 1271 350 1300 350 C1322 350 1353 392 1440 392 V560 H0Z"/>
+        <path fill="#FAF2EC" d="M0 500 C 300 470 520 548 780 530 C 1040 512 1220 476 1440 498 V560 H0Z"/>
+      </svg>
     </section>
 
     <!-- 2. O que você encontra -->
@@ -187,8 +143,8 @@
         <h2 id="titulo-lojas" data-surge>Quem já está aqui</h2>
         <div>
           <ul class="lojas__lista" id="lista-lojas">
-            <li>LB Variedades</li>
-            <li>Nice Óticas</li>
+            <li class="loja"><div class="loja__texto"><h3>LB Variedades</h3></div></li>
+            <li class="loja"><div class="loja__texto"><h3>Nice Óticas</h3></div></li>
           </ul>
           <p class="lojas__nota">Quer abrir a sua? <a href="#locacao">Veja como alugar uma loja</a>.</p>
         </div>
@@ -272,8 +228,8 @@
           <p class="selo" data-gelae="em-breve">Em breve</p>
           <p class="selo selo--aberto" data-gelae="aberto" hidden>Aberto</p>
           <h2 id="titulo-gelae">Mais que sorvete, é felicidade.</h2>
-          <p data-gelae="em-breve">O Gelaê Casquinha vai abrir aqui no Silveira Center, com sorvetes, milkshakes e sobremesas.</p>
-          <p data-gelae="aberto" hidden>O Gelaê Casquinha já está aberto aqui no Silveira Center, com sorvetes, milkshakes e sobremesas.</p>
+          <p data-gelae="em-breve">O Gelaê Casquinha vai abrir aqui no Silveira Center, com sorvetes, milk-shakes e sobremesas.</p>
+          <p data-gelae="aberto" hidden>O Gelaê Casquinha já está aberto aqui no Silveira Center, com sorvetes, milk-shakes e sobremesas.</p>
           <a class="botao botao--gelae" href="https://www.instagram.com/gelaesorvete/" target="_blank" rel="noopener" data-gelae-insta>
             <span data-gelae="em-breve">Acompanhar a inauguração</span><span data-gelae="aberto" hidden>Ver o Gelaê no Instagram</span>
           </a>
@@ -284,10 +240,16 @@
             <use href="#d-casquinha"/><use href="#d-misto"/>
           </svg>
         </figure>
-        <!-- só aparece quando a foto da loja for colocada em js/config.js -->
-        <figure class="foto foto--loja" data-foto="lojaGelae" hidden></figure>
       </div>
       </section>
+    </div>
+
+    <!-- Projeto da loja: imagem em 3D, recortada pelo contorno. Uma foto real em js/config.js (lojaGelae) entra no lugar. -->
+    <div class="projeto">
+      <figure class="container projeto__quadro" data-foto="lojaGelae">
+        <img class="projeto__img" src="img/projeto-gelae.webp" width="1002" height="652" alt="Projeto em 3D da loja do Gelaê: balcão laranja e verde com uma onda de luz, escada ao fundo e uma mesa alta com dois bancos" fetchpriority="low">
+        <figcaption>Projeto da loja</figcaption>
+      </figure>
     </div>
 
     <!-- 7. Monte o seu Gelaê: funciona até sem JavaScript, pelos botões de opção -->
@@ -356,11 +318,11 @@
 
             <!-- sorvete: três versões que se alternam por transparência -->
             <g class="sorvete">
-              <g class="sabor sabor--baunilha">
+              <g class="sabor sabor--baunilha"><g id="d-baunilha">
                 <use href="#voltas" fill="url(#g-baunilha)"/>
                 <path d="M150 270 Q150 296 158 296 Q166 296 164 272Z M236 270 Q238 304 246 304 Q254 302 250 270Z" fill="#F2DDAA"/>
                 <use href="#voltas-brilho"/>
-              </g>
+              </g></g>
               <g class="sabor sabor--chocolate"><g id="d-chocolate">
                 <use href="#voltas" fill="url(#g-chocolate)"/>
                 <path d="M150 270 Q150 296 158 296 Q166 296 164 272Z M236 270 Q238 304 246 304 Q254 302 250 270Z" fill="#5A2E1C"/>
@@ -375,12 +337,20 @@
               </g></g>
             </g>
 
-            <!-- milkshake: copo, chantilly e canudo; sem sabor definido -->
+            <!-- cestinha: sempre dois sabores, lado a lado -->
+            <g class="duplas">
+              <g class="dupla dupla--cb"><use href="#d-chocolate" transform="translate(4 185) scale(.74)"/><use href="#d-baunilha" transform="translate(100 185) scale(.74)"/></g>
+              <g class="dupla dupla--cm"><use href="#d-chocolate" transform="translate(4 185) scale(.74)"/><use href="#d-misto" transform="translate(100 185) scale(.74)"/></g>
+              <g class="dupla dupla--bm"><use href="#d-baunilha" transform="translate(4 185) scale(.74)"/><use href="#d-misto" transform="translate(100 185) scale(.74)"/></g>
+            </g>
+
+            <!-- milk-shake: a cor do copo e da calda muda com o sabor -->
             <g class="vaso vaso--milkshake">
-              <rect x="226" y="40" width="16" height="200" rx="8" fill="#2D5732" transform="rotate(14 234 140)"/>
+              <rect x="226" y="40" width="16" height="200" rx="8" fill="#E8893A" transform="rotate(14 234 140)"/>
               <path d="M228 60 l16 4 M224 90 l16 4 M220 120 l16 4 M216 150 l16 4" stroke="#F6EEE0" stroke-width="5" transform="rotate(14 234 140)"/>
-              <path d="M132 196 H268 L248 470 Q246 482 234 482 H166 Q154 482 152 470Z" fill="#F3E3CF"/>
+              <path class="shake__cor" d="M132 196 H268 L248 470 Q246 482 234 482 H166 Q154 482 152 470Z"/>
               <rect x="120" y="196" width="160" height="40" fill="#FBF6EE" clip-path="url(#corte-copo)"/>
+              <path class="shake__calda" clip-path="url(#corte-copo)" d="M124 226 H276 V252 C270 256 268 276 267 300 C266 326 252 326 251 300 C250 276 246 262 236 262 C224 262 224 296 223 346 C222 374 207 374 206 346 C205 300 203 272 192 272 C181 272 181 290 180 312 C179 334 165 334 164 312 C163 286 160 266 151 266 C143 266 146 330 146 346 L124 330Z"/>
               <path d="M132 196 H268 L248 470 Q246 482 234 482 H166 Q154 482 152 470Z" fill="url(#copo)"/>
               <path d="M150 220 L164 460" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
               <g fill="#FFFDF8">
@@ -388,6 +358,7 @@
                 <circle cx="182" cy="156" r="22"/><circle cx="218" cy="158" r="22"/><circle cx="200" cy="134" r="18"/>
               </g>
               <path d="M174 146 Q184 138 196 140" fill="none" stroke="#E9DCC8" stroke-width="4" stroke-linecap="round"/>
+              <path class="shake__fio" d="M184 128 Q200 142 217 130 M166 152 Q198 172 236 150 M146 184 Q196 208 256 180"/>
               <path d="M128 196 H272" stroke="#E9DCC8" stroke-width="6" stroke-linecap="round"/>
             </g>
           </svg>
@@ -399,7 +370,7 @@
             <div class="opcoes">
               <label><input type="radio" name="tipo" value="casquinha" id="tipo-casquinha" checked> Casquinha</label>
               <label><input type="radio" name="tipo" value="cestinha" id="tipo-cestinha"> Cestinha</label>
-              <label><input type="radio" name="tipo" value="milkshake" id="tipo-milkshake"> Milkshake</label>
+              <label><input type="radio" name="tipo" value="milkshake" id="tipo-milkshake"> Milk-shake</label>
             </div>
           </fieldset>
           <fieldset class="escolha escolha--sabor">
@@ -410,12 +381,83 @@
               <label><input type="radio" name="sabor" value="misto" id="sabor-misto"> Misto</label>
             </div>
           </fieldset>
-          <p class="monte__nota monte__nota--shake" id="nota-shake">Sabores em breve.</p>
+          <fieldset class="escolha escolha--dupla">
+            <legend>Escolha dois sabores</legend>
+            <div class="opcoes opcoes--duplas">
+              <label><input type="radio" name="dupla" value="cb" id="dupla-cb" checked> Chocolate e baunilha</label>
+              <label><input type="radio" name="dupla" value="cm" id="dupla-cm"> Chocolate e misto</label>
+              <label><input type="radio" name="dupla" value="bm" id="dupla-bm"> Baunilha e misto</label>
+            </div>
+          </fieldset>
+          <fieldset class="escolha escolha--shake">
+            <legend>Sabor do milk-shake</legend>
+            <div class="opcoes opcoes--shake" id="opcoes-shake">
+              <label><input type="radio" name="shake" value="Chocolate" id="shake-chocolate" checked><span class="gota" style="--cor: var(--s-chocolate); --calda: var(--c-chocolate)"></span>Chocolate</label>
+              <label><input type="radio" name="shake" value="Uva" id="shake-uva"><span class="gota" style="--cor: var(--s-uva); --calda: var(--c-uva)"></span>Uva</label>
+              <label><input type="radio" name="shake" value="Morango" id="shake-morango"><span class="gota" style="--cor: var(--s-morango); --calda: var(--c-morango)"></span>Morango</label>
+              <label><input type="radio" name="shake" value="Ovomaltine" id="shake-ovomaltine"><span class="gota" style="--cor: var(--s-ovomaltine); --calda: var(--c-ovomaltine)"></span>Ovomaltine</label>
+              <label><input type="radio" name="shake" value="Maracujá" id="shake-maracuja"><span class="gota" style="--cor: var(--s-maracuja); --calda: var(--c-maracuja)"></span>Maracujá</label>
+              <label><input type="radio" name="shake" value="Abacaxi" id="shake-abacaxi"><span class="gota" style="--cor: var(--s-abacaxi); --calda: var(--c-abacaxi)"></span>Abacaxi</label>
+              <label><input type="radio" name="shake" value="Ninho" id="shake-ninho"><span class="gota" style="--cor: var(--s-ninho); --calda: var(--c-ninho)"></span>Ninho</label>
+              <label><input type="radio" name="shake" value="Oreo" id="shake-oreo"><span class="gota" style="--cor: var(--s-oreo); --calda: var(--c-oreo)"></span>Oreo</label>
+              <label><input type="radio" name="shake" value="Torta de limão" id="shake-torta-de-limao"><span class="gota" style="--cor: var(--s-torta-de-limao); --calda: var(--c-torta-de-limao)"></span>Torta de limão</label>
+              <label><input type="radio" name="shake" value="Leite condensado" id="shake-leite-condensado"><span class="gota" style="--cor: var(--s-leite-condensado); --calda: var(--c-leite-condensado)"></span>Leite condensado</label>
+            </div>
+          </fieldset>
         </div>
       </div>
     </section>
 
-    <!-- 8. Alugue sua loja -->
+    <!-- 8. Cardápio: os dados e os preços vêm de js/config.js. Sem JavaScript aparece esta lista, sem preços. -->
+    <section class="cardapio" id="cardapio" aria-labelledby="titulo-cardapio">
+      <!-- desenhos dos produtos; aproveitam as peças do "Monte o seu Gelaê" -->
+      <svg class="desenhos" width="0" height="0" aria-hidden="true">
+        <defs>
+          <clipPath id="corte-cascao"><path d="M112 262 L200 486 L288 262Z"/></clipPath>
+          <clipPath id="corte-taca"><path d="M110 286 H290 L268 470 Q266 484 252 484 H148 Q134 484 132 470Z"/></clipPath>
+          <g id="p-tradicional"><use href="#d-casquinha"/><use href="#d-misto"/></g>
+          <g id="p-trufada"><use href="#d-casquinha"/><use href="#d-baunilha"/><path d="M116 252 Q200 272 284 252 Q286 262 280 276 L268 312 Q256 324 244 314 Q232 330 218 318 Q204 332 190 320 Q176 330 162 316 Q146 324 134 310 L120 274 Q114 262 116 252Z" fill="#5A2E1C"/><path d="M128 266 Q200 284 270 266" fill="none" stroke="#9A6242" stroke-width="5" stroke-linecap="round" opacity=".7"/><rect x="173" y="279" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(166 173 279)"/><rect x="140" y="291" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(93 140 291)"/><rect x="250" y="281" width="9" height="4" rx="2" fill="#3E1E10" transform="rotate(22 250 281)"/><rect x="185" y="282" width="9" height="4" rx="2" fill="#3E1E10" transform="rotate(141 185 282)"/><rect x="138" y="292" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(57 138 292)"/><rect x="206" y="287" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(56 206 287)"/><rect x="203" y="278" width="9" height="4" rx="2" fill="#8A5036" transform="rotate(107 203 278)"/><rect x="201" y="292" width="9" height="4" rx="2" fill="#8A5036" transform="rotate(143 201 292)"/><rect x="144" y="292" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(48 144 292)"/><rect x="143" y="297" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(144 143 297)"/><rect x="212" y="290" width="9" height="4" rx="2" fill="#3E1E10" transform="rotate(136 212 290)"/><rect x="233" y="289" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(116 233 289)"/><rect x="170" y="299" width="9" height="4" rx="2" fill="#8A5036" transform="rotate(178 170 299)"/><rect x="141" y="284" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(126 141 284)"/><rect x="226" y="283" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(18 226 283)"/><rect x="198" y="279" width="9" height="4" rx="2" fill="#8A5036" transform="rotate(87 198 279)"/><rect x="253" y="287" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(171 253 287)"/><rect x="231" y="292" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(80 231 292)"/><rect x="222" y="293" width="9" height="4" rx="2" fill="#3E1E10" transform="rotate(148 222 293)"/><rect x="139" y="277" width="9" height="4" rx="2" fill="#3E1E10" transform="rotate(69 139 277)"/><rect x="222" y="276" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(179 222 276)"/><rect x="215" y="306" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(114 215 306)"/><rect x="225" y="302" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(88 225 302)"/><rect x="254" y="285" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(156 254 285)"/><rect x="195" y="281" width="9" height="4" rx="2" fill="#8A5036" transform="rotate(73 195 281)"/><rect x="227" y="287" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(127 227 287)"/><rect x="152" y="287" width="9" height="4" rx="2" fill="#8A5036" transform="rotate(71 152 287)"/><rect x="238" y="302" width="9" height="4" rx="2" fill="#3E1E10" transform="rotate(71 238 302)"/><rect x="260" y="296" width="9" height="4" rx="2" fill="#8A5036" transform="rotate(97 260 296)"/><rect x="150" y="280" width="9" height="4" rx="2" fill="#8A5036" transform="rotate(59 150 280)"/><rect x="132" y="301" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(46 132 301)"/><rect x="167" y="279" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(136 167 279)"/><rect x="210" y="284" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(32 210 284)"/><rect x="190" y="302" width="9" height="4" rx="2" fill="#3E1E10" transform="rotate(174 190 302)"/><rect x="183" y="287" width="9" height="4" rx="2" fill="#3E1E10" transform="rotate(123 183 287)"/><rect x="138" y="276" width="9" height="4" rx="2" fill="#3E1E10" transform="rotate(53 138 276)"/><rect x="151" y="285" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(13 151 285)"/><rect x="130" y="279" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(25 130 279)"/><rect x="211" y="276" width="9" height="4" rx="2" fill="#3E1E10" transform="rotate(53 211 276)"/><rect x="150" y="282" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(88 150 282)"/><rect x="193" y="278" width="9" height="4" rx="2" fill="#3E1E10" transform="rotate(124 193 278)"/><rect x="193" y="284" width="9" height="4" rx="2" fill="#2E160C" transform="rotate(36 193 284)"/><rect x="229" y="298" width="9" height="4" rx="2" fill="#8A5036" transform="rotate(122 229 298)"/><rect x="198" y="281" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(135 198 281)"/><rect x="149" y="291" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(6 149 291)"/><rect x="259" y="302" width="9" height="4" rx="2" fill="#C98F4A" transform="rotate(178 259 302)"/></g>
+          <g id="p-recheada"><use href="#d-casquinha"/><path d="M160 268 H240 Q236 330 208 424 Q200 440 192 424 Q164 330 160 268Z" fill="#8E5A26"/><path d="M167 268 H233 Q228 330 205 410 Q200 420 195 410 Q172 330 167 268Z" fill="#C67A2C"/><path d="M178 290 Q184 350 197 394" fill="none" stroke="#F2BE74" stroke-width="7" stroke-linecap="round" opacity=".8"/><use href="#d-chocolate"/></g>
+          <g id="p-cascao"><path d="M112 262 L200 486 L288 262Z" fill="url(#biscoito)"/><rect x="104" y="250" width="192" height="240" fill="url(#favo)" clip-path="url(#corte-cascao)"/><path d="M288 262 L200 486 L176 424 Q236 356 246 262Z" fill="#9A6430" opacity=".35"/><g transform="rotate(24 264 150)"><rect x="254" y="80" width="20" height="120" rx="6" fill="#D9A35F"/><path d="M254 98 l20 -12 v12 l-20 12Z M254 128 l20 -12 v12 l-20 12Z M254 158 l20 -12 v12 l-20 12Z" fill="#7A432B"/></g><use href="#d-baunilha"/><g clip-path="url(#corte-voltas)"><path d="M196 70 H222 L220 104 C240 112 236 128 222 132 C246 142 262 158 246 176 C274 186 280 206 262 222 C286 232 288 256 262 268 C254 262 256 246 244 244 C232 244 234 262 222 262 C210 260 214 238 202 238 C190 238 192 256 180 256 C168 254 172 232 160 232 C148 234 150 248 138 246 C126 238 140 214 158 204 C150 196 158 172 172 166 C166 158 172 138 184 132 C180 120 186 104 196 100Z" fill="#5A2E1C"/></g>
+        <path d="M184 118 Q198 126 214 120 M174 158 Q196 168 226 158 M162 200 Q190 210 236 200" fill="none" stroke="#A86A4A" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M142 238 Q144 230 152 231 Q160 234 158 241 Q150 246 142 238Z" fill="#E0B270" transform="rotate(132 150 238)"/><path d="M182 226 Q184 218 192 219 Q200 222 198 229 Q190 234 182 226Z" fill="#C98F4A" transform="rotate(93 190 226)"/><path d="M228 234 Q230 226 238 227 Q246 230 244 237 Q236 242 228 234Z" fill="#EBCB93" transform="rotate(42 236 234)"/><path d="M254 250 Q256 242 264 243 Q272 246 270 253 Q262 258 254 250Z" fill="#E0B270" transform="rotate(91 262 250)"/><path d="M162 194 Q164 186 172 187 Q180 190 178 197 Q170 202 162 194Z" fill="#C98F4A" transform="rotate(57 170 194)"/><path d="M206 186 Q208 178 216 179 Q224 182 222 189 Q214 194 206 186Z" fill="#EBCB93" transform="rotate(136 214 186)"/><path d="M240 206 Q242 198 250 199 Q258 202 256 209 Q248 214 240 206Z" fill="#E0B270" transform="rotate(138 248 206)"/><path d="M176 152 Q178 144 186 145 Q194 148 192 155 Q184 160 176 152Z" fill="#C98F4A" transform="rotate(128 184 152)"/><path d="M216 162 Q218 154 226 155 Q234 158 232 165 Q224 170 216 162Z" fill="#EBCB93" transform="rotate(84 224 162)"/><path d="M194 122 Q196 114 204 115 Q212 118 210 125 Q202 130 194 122Z" fill="#E0B270" transform="rotate(162 202 122)"/><path d="M100 262 Q200 246 300 262 L292 286 Q200 268 108 286Z" fill="#C88B47"/></g>
+          <g id="p-cestinha"><use href="#d-chocolate" transform="translate(4 128) scale(.74)"/><g transform="rotate(24 286 282)"><rect x="276" y="212" width="20" height="120" rx="6" fill="#D9A35F"/><path d="M276 230 l20 -12 v12 l-20 12Z M276 260 l20 -12 v12 l-20 12Z M276 290 l20 -12 v12 l-20 12Z" fill="#7A432B"/></g><use href="#d-baunilha" transform="translate(100 128) scale(.74)"/><g transform="translate(100 128) scale(.74)"><g clip-path="url(#corte-voltas)"><path d="M196 70 H222 L220 104 C240 112 236 128 222 132 C246 142 262 158 246 176 C274 186 280 206 262 222 C286 232 288 256 262 268 C254 262 256 246 244 244 C232 244 234 262 222 262 C210 260 214 238 202 238 C190 238 192 256 180 256 C168 254 172 232 160 232 C148 234 150 248 138 246 C126 238 140 214 158 204 C150 196 158 172 172 166 C166 158 172 138 184 132 C180 120 186 104 196 100Z" fill="#C9780A"/></g>
+        <path d="M184 118 Q198 126 214 120 M174 158 Q196 168 226 158 M162 200 Q190 210 236 200" fill="none" stroke="#F6C878" stroke-width="4" stroke-linecap="round" opacity=".55"/></g><g transform="translate(-20 4) scale(1.1)"><path d="M104 318 Q200 330 296 318 Q290 392 252 420 Q200 440 148 420 Q110 392 104 318Z" fill="url(#biscoito)"/><rect x="90" y="300" width="220" height="150" fill="url(#favo)" clip-path="url(#corte-cesta)"/><path d="M92 312 Q104 296 116 312 Q128 296 140 312 Q152 296 164 312 Q176 296 188 312 Q200 296 212 312 Q224 296 236 312 Q248 296 260 312 Q272 296 284 312 Q296 296 308 312 Q300 330 200 332 Q100 330 92 312Z" fill="#C88B47"/></g><circle cx="118" cy="330" r="10" fill="#D8344F"/><circle cx="115.0" cy="326.5" r="2.8" fill="#FFFFFF" opacity=".55"/><circle cx="146" cy="336" r="10" fill="#F4C452"/><circle cx="143.0" cy="332.5" r="2.8" fill="#FFFFFF" opacity=".55"/><circle cx="200" cy="334" r="10" fill="#7FAE3C"/><circle cx="197.0" cy="330.5" r="2.8" fill="#FFFFFF" opacity=".55"/><circle cx="252" cy="336" r="10" fill="#E8893A"/><circle cx="249.0" cy="332.5" r="2.8" fill="#FFFFFF" opacity=".55"/><circle cx="284" cy="328" r="10" fill="#8A4FB0"/><circle cx="281.0" cy="324.5" r="2.8" fill="#FFFFFF" opacity=".55"/></g>
+          <g id="p-sundae"><use href="#d-baunilha" transform="translate(0 34)"/><g transform="translate(0 34)"><g clip-path="url(#corte-voltas)"><path d="M196 70 H222 L220 104 C240 112 236 128 222 132 C246 142 262 158 246 176 C274 186 280 206 262 222 C286 232 288 256 262 268 C254 262 256 246 244 244 C232 244 234 262 222 262 C210 260 214 238 202 238 C190 238 192 256 180 256 C168 254 172 232 160 232 C148 234 150 248 138 246 C126 238 140 214 158 204 C150 196 158 172 172 166 C166 158 172 138 184 132 C180 120 186 104 196 100Z" fill="#B01B38"/></g>
+        <path d="M184 118 Q198 126 214 120 M174 158 Q196 168 226 158 M162 200 Q190 210 236 200" fill="none" stroke="#F08A9C" stroke-width="4" stroke-linecap="round" opacity=".55"/><g clip-path="url(#corte-voltas)"><rect x="172" y="224" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(49 172 224)"/><rect x="232" y="214" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(58 232 214)"/><rect x="202" y="160" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(7 202 160)"/><rect x="229" y="176" width="8" height="5" rx="2.5" fill="#7A1027" transform="rotate(49 229 176)"/><rect x="211" y="158" width="8" height="5" rx="2.5" fill="#E0B270" transform="rotate(89 211 158)"/><rect x="158" y="124" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(120 158 124)"/><rect x="184" y="178" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(156 184 178)"/><rect x="198" y="201" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(164 198 201)"/><rect x="233" y="127" width="8" height="5" rx="2.5" fill="#7A1027" transform="rotate(99 233 127)"/><rect x="225" y="177" width="8" height="5" rx="2.5" fill="#E0B270" transform="rotate(45 225 177)"/><rect x="229" y="157" width="8" height="5" rx="2.5" fill="#E0B270" transform="rotate(101 229 157)"/><rect x="190" y="243" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(40 190 243)"/><rect x="249" y="114" width="8" height="5" rx="2.5" fill="#E0B270" transform="rotate(151 249 114)"/><rect x="231" y="130" width="8" height="5" rx="2.5" fill="#E0B270" transform="rotate(152 231 130)"/><rect x="216" y="159" width="8" height="5" rx="2.5" fill="#7A1027" transform="rotate(140 216 159)"/><rect x="163" y="112" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(166 163 112)"/><rect x="203" y="241" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(111 203 241)"/><rect x="233" y="140" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(64 233 140)"/><rect x="179" y="144" width="8" height="5" rx="2.5" fill="#E0B270" transform="rotate(150 179 144)"/><rect x="176" y="169" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(33 176 169)"/><rect x="241" y="160" width="8" height="5" rx="2.5" fill="#7A1027" transform="rotate(117 241 160)"/><rect x="208" y="237" width="8" height="5" rx="2.5" fill="#7A1027" transform="rotate(107 208 237)"/><rect x="163" y="131" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(130 163 131)"/><rect x="237" y="219" width="8" height="5" rx="2.5" fill="#F6EEE0" transform="rotate(155 237 219)"/><rect x="228" y="131" width="8" height="5" rx="2.5" fill="#E0B270" transform="rotate(36 228 131)"/><rect x="212" y="127" width="8" height="5" rx="2.5" fill="#E0B270" transform="rotate(15 212 127)"/></g></g><path d="M110 286 H290 L268 470 Q266 484 252 484 H148 Q134 484 132 470Z" fill="#FBF1DC"/><g clip-path="url(#corte-taca)"><path d="M100 286 H300 V352 C290 356 290 392 276 392 C262 392 266 346 252 346 C238 346 242 430 226 430 C210 430 214 352 200 352 C186 352 188 398 174 398 C160 398 164 344 150 344 C136 344 140 376 128 376 L100 360Z" fill="#B01B38"/><path d="M130 440 Q170 424 210 446 Q250 462 280 440 V490 H120Z" fill="#C93A54"/></g><path d="M110 286 H290 L268 470 Q266 484 252 484 H148 Q134 484 132 470Z" fill="url(#copo)"/><path d="M130 310 L146 458" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".55"/><rect x="98" y="276" width="204" height="18" rx="9" fill="#FFFFFF" opacity=".92"/></g>
+          <g id="p-shake"><rect x="226" y="40" width="16" height="200" rx="8" fill="#E8893A" transform="rotate(14 234 140)"/><path d="M228 60 l16 4 M224 90 l16 4 M220 120 l16 4 M216 150 l16 4" stroke="#F6EEE0" stroke-width="5" transform="rotate(14 234 140)"/><path class="copo__cor" d="M132 196 H268 L248 470 Q246 482 234 482 H166 Q154 482 152 470Z"/><rect x="120" y="196" width="160" height="40" fill="#FBF6EE" clip-path="url(#corte-copo)"/><path class="copo__calda" clip-path="url(#corte-copo)" d="M124 226 H276 V252 C270 256 268 276 267 300 C266 326 252 326 251 300 C250 276 246 262 236 262 C224 262 224 296 223 346 C222 374 207 374 206 346 C205 300 203 272 192 272 C181 272 181 290 180 312 C179 334 165 334 164 312 C163 286 160 266 151 266 C143 266 146 330 146 346 L124 330Z"/><path d="M132 196 H268 L248 470 Q246 482 234 482 H166 Q154 482 152 470Z" fill="url(#copo)"/><path d="M150 220 L164 460" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".55"/><g fill="#FFFDF8"><circle cx="160" cy="190" r="26"/><circle cx="200" cy="180" r="32"/><circle cx="240" cy="190" r="26"/><circle cx="182" cy="156" r="22"/><circle cx="218" cy="158" r="22"/><circle cx="200" cy="134" r="18"/></g><path class="copo__fio" d="M184 128 Q200 142 217 130 M166 152 Q198 172 236 150 M146 184 Q196 208 256 180"/><path d="M128 196 H272" stroke="#E9DCC8" stroke-width="6" stroke-linecap="round"/></g>
+        </defs>
+      </svg>
+      <div class="container">
+        <h2 id="titulo-cardapio" data-surge>Cardápio do Gelaê</h2>
+        <ul class="itens" id="cardapio-itens">
+          <li class="item"><div class="item__nicho"><svg class="item__arte" viewBox="80 50 240 446" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#p-tradicional"/></svg></div><div class="item__texto"><div class="item__nome"><h3>Casquinha tradicional</h3></div><dl><div><dt>Sabores</dt><dd>baunilha, chocolate e misto</dd></div></dl></div></li>
+          <li class="item"><div class="item__nicho"><svg class="item__arte" viewBox="80 50 240 446" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#p-trufada"/></svg></div><div class="item__texto"><div class="item__nome"><h3>Casquinha trufada</h3></div><dl><div><dt>Creme</dt><dd>avelã</dd></div><div><dt>Acompanhamentos</dt><dd>Chocoball, granulado e amendoim</dd></div></dl></div></li>
+          <li class="item"><div class="item__nicho"><svg class="item__arte" viewBox="80 50 240 446" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#p-recheada"/></svg></div><div class="item__texto"><div class="item__nome"><h3>Casquinha recheada</h3></div><dl><div><dt>Recheios</dt><dd>chocolate, Ninho e doce de leite</dd></div></dl></div></li>
+          <li class="item"><div class="item__nicho"><svg class="item__arte" viewBox="80 50 240 446" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#p-cascao"/></svg></div><div class="item__texto"><div class="item__nome"><h3>Cascão</h3></div><dl><div><dt>Sabores</dt><dd>chocolate, misto e baunilha</dd></div><div><dt>Coberturas</dt><dd>chocolate, morango e caramelo</dd></div><div><dt>Acompanhamentos</dt><dd>Chocoball, granulado, confete e amendoim</dd></div></dl></div></li>
+          <li class="item"><div class="item__nicho"><svg class="item__arte" viewBox="80 50 240 446" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#p-cestinha"/></svg></div><div class="item__texto"><div class="item__nome"><h3>Cestinha</h3></div><dl><div><dt>Escolha dois sabores</dt><dd>chocolate, baunilha e misto</dd></div><div><dt>Coberturas</dt><dd>chocolate, morango e caramelo</dd></div><div><dt>Acompanhamentos</dt><dd>Chocoball, amendoim, granulado, confete e jujuba</dd></div></dl></div></li>
+          <li class="item"><div class="item__nicho"><svg class="item__arte" viewBox="80 50 240 446" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#p-sundae"/></svg></div><div class="item__texto"><div class="item__nome"><h3>Sundae tradicional <span>180 ml</span></h3></div><dl><div><dt>Sabores</dt><dd>chocolate, morango e caramelo</dd></div></dl></div></li>
+        </ul>
+      </div>
+      <!-- o balcão laranja e verde com a onda de luz vem do projeto da loja -->
+      <div class="shakes">
+        <div class="shakes__palco">
+          <div class="shakes__balcao" aria-hidden="true">
+            <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+              <path class="balcao__frente" d="M0 0 H1440 V96 C1260 60 1130 60 960 104 C800 146 660 146 500 104 C330 60 180 66 0 122Z"/>
+              <path class="balcao__luz balcao__luz--aura" d="M1440 96 C1260 60 1130 60 960 104 C800 146 660 146 500 104 C330 60 180 66 0 122"/>
+              <path class="balcao__luz" d="M1440 96 C1260 60 1130 60 960 104 C800 146 660 146 500 104 C330 60 180 66 0 122"/>
+            </svg>
+          </div>
+          <div class="container shakes__grade">
+            <h3>Milk-shake</h3>
+            <ul class="shakes__tamanhos" id="shake-tamanhos"><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-morango); --calda: var(--c-morango)"><use href="#p-shake"/></svg><span class="shakes__tamanho">300 ml</span></li><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-maracuja); --calda: var(--c-maracuja)"><use href="#p-shake"/></svg><span class="shakes__tamanho">400 ml</span></li><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-chocolate); --calda: var(--c-chocolate)"><use href="#p-shake"/></svg><span class="shakes__tamanho">500 ml</span></li></ul>
+          </div>
+        </div>
+        <ul class="container shakes__sabores" id="shake-sabores"><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-chocolate); --calda: var(--c-chocolate)"><use href="#p-shake"/></svg>Chocolate</li><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-uva); --calda: var(--c-uva)"><use href="#p-shake"/></svg>Uva</li><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-morango); --calda: var(--c-morango)"><use href="#p-shake"/></svg>Morango</li><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-ovomaltine); --calda: var(--c-ovomaltine)"><use href="#p-shake"/></svg>Ovomaltine</li><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-maracuja); --calda: var(--c-maracuja)"><use href="#p-shake"/></svg>Maracujá</li><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-abacaxi); --calda: var(--c-abacaxi)"><use href="#p-shake"/></svg>Abacaxi</li><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-ninho); --calda: var(--c-ninho)"><use href="#p-shake"/></svg>Ninho</li><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-oreo); --calda: var(--c-oreo)"><use href="#p-shake"/></svg>Oreo</li><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-torta-de-limao); --calda: var(--c-torta-de-limao)"><use href="#p-shake"/></svg>Torta de limão</li><li><svg class="copo" viewBox="124 34 172 452" aria-hidden="true" style="--cor: var(--s-leite-condensado); --calda: var(--c-leite-condensado)"><use href="#p-shake"/></svg>Leite condensado</li></ul>
+      </div>
+    </section>
+
+    <!-- 9. Alugue sua loja -->
     <section class="locacao" id="locacao" aria-labelledby="titulo-locacao">
       <div class="container locacao__grade">
         <svg class="locacao__arte" viewBox="0 0 440 340" aria-hidden="true">
@@ -444,14 +486,14 @@
       </div>
     </section>
 
-    <!-- 9. Como chegar: só aparece com endereço preenchido em js/config.js -->
-    <section class="secao chegar" id="chegar" aria-labelledby="titulo-chegar" data-se="endereco" hidden>
+    <!-- 10. Como chegar: o endereço também está em js/config.js -->
+    <section class="secao chegar" id="chegar" aria-labelledby="titulo-chegar" data-se="endereco">
       <div class="container chegar__grade">
         <h2 id="titulo-chegar">Como chegar</h2>
         <div class="chegar__dados">
-          <p class="chegar__endereco" id="endereco"></p>
+          <p class="chegar__endereco" id="endereco">Rua Júlio Pereira, 356, Centro, Aratuba, CE</p>
           <ul class="chegar__horario" id="horario" data-se="horario" hidden></ul>
-          <a class="botao" id="abrir-mapa" href="#" target="_blank" rel="noopener" data-se="mapa" hidden>Abrir o mapa</a>
+          <a class="botao" id="abrir-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20J%C3%BAlio%20Pereira%2C%20356%2C%20Centro%2C%20Aratuba%2C%20CE" target="_blank" rel="noopener" data-se="mapa">Abrir o mapa</a>
         </div>
       </div>
     </section>
@@ -460,8 +502,8 @@
   <footer class="rodape">
     <div class="container rodape__grade">
       <div class="rodape__marcas">
-        <img class="logo logo--sc" src="img/logo-silveira-center.webp" width="64" height="64" alt="Silveira Center Shopping" loading="lazy">
-        <img class="logo logo--ge" src="img/logo-gelae.webp" width="64" height="64" alt="Gelaê Casquinha" loading="lazy">
+        <img class="logo-sc" src="img/logo-silveira.webp" width="440" height="219" alt="Silveira Center">
+        <span class="logo-ge"><img src="img/logo-gelae-casquinha.webp" width="320" height="366" alt="Gelaê Casquinha"></span>
       </div>
       <ul class="rodape__links">
         <li><a href="https://www.instagram.com/silveiracenter_/" target="_blank" rel="noopener">@silveiracenter_ no Instagram</a></li>
@@ -475,10 +517,10 @@
   <!-- Barra fixa do celular -->
   <nav class="barra" aria-label="Atalhos">
     <a class="botao" href="https://wa.me/5585999243456?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20do%20Silveira%20Center%20e%20quero%20saber%20mais." data-wa="visita">WhatsApp</a>
-    <a class="botao botao--contorno" href="#chegar" data-se="endereco" hidden>Como chegar</a>
+    <a class="botao botao--contorno" href="#chegar" data-se="endereco">Como chegar</a>
   </nav>
 
-  <script src="js/config.js?v=20261223"></script>
-  <script src="js/app.js?v=20261223" defer></script>
+  <script src="js/config.js?v=20261223-4"></script>
+  <script src="js/app.js?v=20261223-4" defer></script>
 </body>
 </html>

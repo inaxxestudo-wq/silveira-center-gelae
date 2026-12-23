@@ -18,19 +18,32 @@
   --ge-claro: #C9E2AD;
   --ge-creme: #F6EEE0;
 
-  /* Anoitecer da serra, só no desenho da abertura */
+  --ge-laranja: #E8893A;     /* do balcão no projeto da loja: preços e detalhes, com texto verde-escuro */
+  --ge-luz: #FFF3C4;         /* fio de luz do balcão, no projeto da loja */
+  --nicho-luz: #5E8A4E;      /* luz atrás do produto, no cardápio */
+  --logo-fundo: #FFFFFF;     /* o logo do Gelaê foi feito sobre branco */
+
+  /* Abertura: marrons da marca atrás, o azul fica só na foto */
   --ceu-alto: #6E4A3C;
   --ceu-2: #7E5243;
   --ceu-3: #8F5D48;
-  --ceu-meio: #C48A6C;
-  --ceu-baixo: #EFC9A8;
-  --veu-forte: rgba(40, 22, 14, 0.78);  /* véu sobre a foto da fachada, para o texto continuar legível */
-  --veu-leve: rgba(40, 22, 14, 0.15);
+  --ceu-foto: #5EA9EE;       /* aparece enquanto a foto carrega */
 
   /* Luz atrás do desenho, por sabor. As cores dos desenhos ficam no próprio SVG, em index.html. */
   --luz-baunilha: #F7E7C2;
   --luz-chocolate: #B07636;
-  --luz-shake: #C9E2AD;
+  /* Milk-shakes: bebida (s) e calda (c). Usadas sem JavaScript; com ele, vêm de js/config.js: mude nos dois. */
+  --s-chocolate: #6B3A24; --c-chocolate: #34180D;
+  --s-uva: #B79BD6; --c-uva: #4B2370;
+  --s-morango: #F2A3B1; --c-morango: #B01B38;
+  --s-ovomaltine: #BE9674; --c-ovomaltine: #5A3422;
+  --s-maracuja: #F4C452; --c-maracuja: #C9780A;
+  --s-abacaxi: #F9E68C; --c-abacaxi: #DDA91C;
+  --s-ninho: #FBF1D5; --c-ninho: #DDB765;
+  --s-oreo: #CDC2BB; --c-oreo: #2B2321;
+  --s-torta-de-limao: #CFE8A0; --c-torta-de-limao: #7FAE3C;
+  --s-leite-condensado: #F3DDB2; --c-leite-condensado: #CE9647;
+  --shake-inicial: var(--s-chocolate); --shake-calda-inicial: var(--c-chocolate);
 
   --sombra: rgba(74, 46, 32, 0.18);
   --foco: #2D5732;
