@@ -4,7 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, cores e logos vêm das marcas; a identidade da página está na serra e nas curvas */
 /* waive 7b: o logo do Gelaê foi feito sobre branco e não muda de cor */
 /* waive 65: creme, terracota e verdes são as cores das marcas, definidas pelo cliente no pedido */
-@import url("./tokens.css?v=20261223-6");
+@import url("./tokens.css?v=20261223-7");
 
 @font-face { font-family: "Yeseva One"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/yeseva-one-latin.woff2") format("woff2"); }
 @font-face { font-family: "Urbanist"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/urbanist.woff2") format("woff2"); unicode-range: U+0-A9, U+AB-B9, U+BB-10FFFF; /* º e ª saem na letra do sistema: a Urbanist os desenha como "o" e "a" comuns */ }

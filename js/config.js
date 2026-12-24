@@ -9,7 +9,7 @@ window.SITE = {
   // Endereço e mapa: preenchidos, aparecem a seção "Como chegar" e o botão na barra do celular.
   endereco: 'Rua Júlio Pereira, 356, Centro, Aratuba, CE',
   mapa: 'https://www.google.com/maps/search/?api=1&query=Rua%20J%C3%BAlio%20Pereira%2C%20356%2C%20Centro%2C%20Aratuba%2C%20CE',
-  horario: [],             // ex.: ['Segunda a sábado, das 9h às 21h', 'Domingo, das 15h às 21h']
+  horario: ['Segunda a sábado, das 7h às 20h', 'Domingo, fechado'],
 
   // Lojas confirmadas. Só o nome é obrigatório; o que ficar vazio não aparece.
   // Com foto, a loja entra na vitrine; sem foto, entra na lista "Também estão aqui". Vale a ordem daqui.
