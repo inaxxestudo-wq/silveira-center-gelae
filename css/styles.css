@@ -4,7 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, cores e logos vêm das marcas; a identidade da página está na serra e nas curvas */
 /* waive 7b: o logo do Gelaê foi feito sobre branco e não muda de cor */
 /* waive 65: creme, terracota e verdes são as cores das marcas, definidas pelo cliente no pedido */
-@import url("./tokens.css?v=20261223-7");
+@import url("./tokens.css?v=20261223-8");
 
 @font-face { font-family: "Yeseva One"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/yeseva-one-latin.woff2") format("woff2"); }
 @font-face { font-family: "Urbanist"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/urbanist.woff2") format("woff2"); unicode-range: U+0-A9, U+AB-B9, U+BB-10FFFF; /* º e ª saem na letra do sistema: a Urbanist os desenha como "o" e "a" comuns */ }
@@ -399,6 +399,7 @@ body { padding-bottom: calc(var(--barra-alt) + env(safe-area-inset-bottom)); }
 }
 @media (min-width: 60rem) {
   .lojas__vitrine { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-7) var(--e-6); }
+  .lojas__vitrine:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* quatro lojas: duas a duas */
   .loja--foto { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: var(--e-4); }
   .itens { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .item h3 { font-size: 1.45rem; }

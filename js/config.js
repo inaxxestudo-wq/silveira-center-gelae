@@ -31,7 +31,11 @@ window.SITE = {
       vende: ['cama, mesa e banho'],
       instagram: 'https://www.instagram.com/leninharedesaratuba/', whatsapp: ''
     },
-    { nome: 'LB Variedades', foto: '', andar: '', box: '', frase: '', vende: [], instagram: '', whatsapp: '' },
+    {
+      nome: 'ALB Variedades', foto: 'loja-alb-variedades.webp', andar: '2º andar', box: '13', frase: '',
+      vende: ['roupas adultas e infantis', 'moda íntima e fitness', 'joias, semijoias e folheados', 'Tupperware', 'produtos Natura, Eudora e O Boticário', 'joias Rommanel e Roma', 'roupas Rihomo, Dina, Selene, Blinclass, MR2, D’Jollê e Kiquitaluki'],
+      instagram: 'https://www.instagram.com/albvariedades_oficial6/', whatsapp: '5585997018643'
+    },
     { nome: 'Nice Óticas', foto: '', andar: '', box: '', frase: '', vende: [], instagram: '', whatsapp: '' }
   ],
 
