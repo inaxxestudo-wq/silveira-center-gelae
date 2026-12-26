@@ -35,6 +35,11 @@ window.SITE = {
       nome: 'ALB Variedades', foto: 'loja-alb-variedades.webp', andar: '2º andar', box: '13', frase: '',
       vende: ['roupas adultas e infantis', 'moda íntima e fitness', 'joias, semijoias e folheados', 'Tupperware', 'produtos Natura, Eudora e O Boticário', 'joias Rommanel e Roma', 'roupas Rihomo, Dina, Selene, Blinclass, MR2, D’Jollê e Kiquitaluki'],
       instagram: 'https://www.instagram.com/albvariedades_oficial6/', whatsapp: '5585997018643'
+    },
+    {
+      nome: 'Madame Biju', foto: 'loja-madame-biju.webp', andar: '2º andar', box: '19', frase: '',
+      vende: ['bolsas', 'maquiagem', 'relógios', 'semijoias', 'acessórios'],
+      instagram: 'https://www.instagram.com/madame._bijuu/', whatsapp: '5585998248825'
     }
   ],
 
