@@ -40,6 +40,11 @@ window.SITE = {
       nome: 'Madame Biju', foto: 'loja-madame-biju.webp', andar: '2º andar', box: '19', frase: '',
       vende: ['bolsas', 'maquiagem', 'relógios', 'semijoias', 'acessórios'],
       instagram: 'https://www.instagram.com/madame._bijuu/', whatsapp: '5585998248825'
+    },
+    {
+      nome: 'Guilherme Andrade', foto: 'loja-guilherme-andrade.webp', andar: '1º andar', box: '09', frase: 'Personal hair stylist',
+      vende: ['espaço de beleza e loja de cosméticos'],
+      instagram: 'https://www.instagram.com/gui_and_87/', whatsapp: '5585981323073'
     }
   ],
 
